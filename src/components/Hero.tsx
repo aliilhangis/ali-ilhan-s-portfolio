@@ -23,10 +23,10 @@ const Hero = () => {
             </h1>
             <div className="flex flex-wrap justify-center gap-2 text-lg md:text-xl text-muted-foreground">
               <span className="px-4 py-2 bg-card/50 backdrop-blur-sm rounded-full border border-primary/20">
-                Software Developer
+                Automation Expert
               </span>
               <span className="px-4 py-2 bg-card/50 backdrop-blur-sm rounded-full border border-primary/20">
-                AI Specialist
+                AI & No-Code Specialist
               </span>
               <span className="px-4 py-2 bg-card/50 backdrop-blur-sm rounded-full border border-primary/20">
                 Co-Founder @ Pinyto
@@ -36,9 +36,9 @@ const Hero = () => {
 
           {/* Description */}
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Yapay zeka ve otomasyon çözümleriyle iş süreçlerini optimize eden, 
-            <span className="text-primary font-semibold"> no-code/low-code </span> 
-            platformlarda uzmanlaşmış yazılım geliştiricisi
+            İş süreçlerini 
+            <span className="text-primary font-semibold"> yapay zeka ve otomasyon </span> 
+            ile dönüştüren, no-code/low-code çözümlerle hızlı ve etkili ürünler geliştiren otomasyon uzmanı
           </p>
 
           {/* Social Links */}
