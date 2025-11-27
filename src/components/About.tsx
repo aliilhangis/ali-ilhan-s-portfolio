@@ -4,24 +4,24 @@ import { Code2, Brain, Rocket, Users } from "lucide-react";
 const About = () => {
   const highlights = [
     {
-      icon: Code2,
-      title: "Full-Stack Development",
-      description: "No-code, low-code ve geleneksel programlama dillerinde uzmanlaşmış çözümler"
+      icon: Brain,
+      title: "İş Süreçleri Otomasyonu",
+      description: "Make, Zapier, N8N ile manuel işleri otomatikleştirip zaman ve maliyet tasarrufu sağlama"
     },
     {
-      icon: Brain,
-      title: "AI & Automation",
-      description: "Yapay zeka ve otomasyon sistemleri ile iş süreçlerini optimize etme"
+      icon: Code2,
+      title: "AI & Chatbot Geliştirme",
+      description: "GPT entegrasyonları ve akıllı chatbot'larla 7/24 müşteri destek çözümleri"
     },
     {
       icon: Rocket,
-      title: "Entrepreneurship",
-      description: "Pinyto ve TFtrip gibi başarılı girişimlerin kurucu ortağı"
+      title: "No-Code Ürün Geliştirme",
+      description: "Adalo, FlutterFlow, Bubble ile hızlı MVP ve prototip geliştirme"
     },
     {
       icon: Users,
-      title: "Community Impact",
-      description: "140K+ YouTube izlenme, 500+ Udemy öğrencisi ile bilgi paylaşımı"
+      title: "Topluluk Etkisi",
+      description: "140K+ YouTube izlenme, 500+ Udemy öğrencisi ile otomasyon bilgisi paylaşımı"
     }
   ];
 
@@ -40,19 +40,18 @@ const About = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           <div className="space-y-6 animate-slide-up">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              2017 yılında Ege Üniversitesi Coğrafya bölümünden mezun olduktan sonra, 
-              İçişleri Bakanlığı ve ASELSAN ortak CBS projesinde teknik uzman ve yönetici 
-              olarak kariyerime başladım.
+              İş süreçlerini otomatikleştirme ve yapay zeka entegrasyonları konusunda uzmanlaşmış 
+              bir otomasyon mimarıyım. Manuel, tekrarlayan işleri akıllı sistemlere dönüştürerek 
+              işletmelerin verimliliğini artırıyorum.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Özel sektörde yazılım geliştirme süreçlerine geçtikten sonra, mobil uygulama 
-              geliştirme ve no-code platformları (Adalo, FlutterFlow, Bubble) üzerine 
-              yoğunlaştım. Sadece arayüz tasarımı değil, veritabanı tasarımı, API 
-              entegrasyonları ve iş akışı optimizasyonu konularında da derinleştim.
+              No-code/low-code platformlar (Adalo, FlutterFlow, Bubble) ve otomasyon araçları 
+              (Make, Zapier, N8N) kullanarak kod yazmadan veya minimal kodla hızlı çözümler 
+              geliştiriyorum. AI chatbot'lar, NLP sistemleri ve akıllı iş akışları tasarlıyorum.
             </p>
             <p className="text-lg text-primary font-semibold leading-relaxed">
-              Son yıllarda yapay zeka ve otomasyon çözümleri geliştirerek iş akışlarını 
-              daha verimli, akıllı ve ölçeklenebilir hale getirmeye odaklanıyorum.
+              Amacım, teknolojiyi karmaşık olmaktan çıkarıp herkesin erişebileceği, işe yarar 
+              otomasyon çözümlerine dönüştürmek.
             </p>
           </div>
 
