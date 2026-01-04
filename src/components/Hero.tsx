@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag } from "lucide-react";
+import profileImage from "@/assets/profile.jpeg";
 
 const Hero = () => {
   const scrollToSection = (id: string) => {
@@ -19,15 +20,26 @@ const Hero = () => {
       
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center space-y-8 animate-fade-in">
-          {/* n8n Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 border border-primary/40 rounded-full text-primary font-semibold text-sm animate-glow-pulse">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            n8n Certified Expert
+          {/* Profile Photo */}
+          <div className="relative inline-block">
+            <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-primary/50 shadow-glow mx-auto">
+              <img 
+                src={profileImage} 
+                alt="Ali İlhan" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 border border-primary/40 rounded-full text-primary font-semibold text-sm backdrop-blur-sm">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                n8n Expert
+              </div>
+            </div>
           </div>
 
           {/* Name with glow effect */}
           <div className="space-y-4">
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
               <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
                 Ali İlhan
               </span>
