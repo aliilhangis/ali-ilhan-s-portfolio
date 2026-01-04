@@ -1,50 +1,45 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Code2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, Workflow, ShoppingBag } from "lucide-react";
 
 const Projects = () => {
-  const projects = [
+  const templates = [
     {
-      title: "Pinyto",
-      description: "İnovatif teknoloji çözümleri sunan girişim. AI ve otomasyon odaklı iş süreçleri optimizasyonu.",
-      tags: ["AI", "Automation", "No-Code", "Business Solutions"],
-      link: null,
-      status: "Aktif"
+      title: "E-posta Otomasyon Paketi",
+      description: "Gmail, Outlook entegrasyonları ile otomatik e-posta gönderimi, takip ve sınıflandırma workflow'ları.",
+      tags: ["Gmail", "Outlook", "Automation"],
+      category: "E-posta"
     },
     {
-      title: "TFtrip",
-      description: "10,000+ kullanıcıya ulaşan turizm uygulaması. No-code platformlar ile geliştirilen mobil uygulama ve AI tabanlı müşteri segmentasyonu.",
-      tags: ["Mobile App", "Adalo", "FlutterFlow", "AI Analytics"],
-      link: null,
-      status: "Tamamlandı"
+      title: "CRM Senkronizasyonu",
+      description: "HubSpot, Pipedrive, Salesforce entegrasyonları. Lead'leri otomatik yakalayın ve takip edin.",
+      tags: ["HubSpot", "CRM", "Lead Management"],
+      category: "Satış"
     },
     {
-      title: "CBS Web Mapping",
-      description: "OpenLayers ve GeoServer kullanılarak geliştirilen interaktif web tabanlı CBS uygulaması. Coğrafi veri görselleştirme ve analiz.",
-      tags: ["GIS", "OpenLayers", "GeoServer", "Web Mapping"],
-      link: null,
-      status: "Tamamlandı"
+      title: "Sosyal Medya Otomasyonu",
+      description: "Twitter, LinkedIn, Instagram için otomatik paylaşım ve içerik planlama workflow'ları.",
+      tags: ["Social Media", "Scheduling", "Content"],
+      category: "Pazarlama"
     },
     {
-      title: "AI Müşteri Segmentasyonu",
-      description: "Python ve machine learning ile kullanıcı segmentasyonu ve davranış analizi. Özelleştirilmiş pazarlama stratejileri geliştirilmesi.",
-      tags: ["Python", "ML", "Clustering", "Data Analytics"],
-      link: null,
-      status: "Tamamlandı"
+      title: "AI Chatbot Workflow",
+      description: "GPT ve Claude entegrasyonlu akıllı chatbot. Telegram, WhatsApp ve web desteği.",
+      tags: ["AI", "GPT", "Chatbot", "NLP"],
+      category: "AI"
     },
     {
-      title: "Chatbot Development",
-      description: "NLP tabanlı chatbot'lar ve otomatik yanıt sistemleri. Müşteri hizmetleri ve iş süreçleri otomasyonu.",
-      tags: ["NLP", "Chatbot", "N8N", "Automation"],
-      link: null,
-      status: "Devam Ediyor"
+      title: "E-ticaret Otomasyonu",
+      description: "Shopify, WooCommerce sipariş yönetimi, stok takibi ve müşteri bildirimleri.",
+      tags: ["E-commerce", "Shopify", "Orders"],
+      category: "E-ticaret"
     },
     {
-      title: "Dinamik Fiyatlandırma Modeli",
-      description: "E-ticaret için veri analitiği ile dinamik fiyatlandırma stratejileri. Satış tahmini ve lead scoring.",
-      tags: ["Data Analytics", "Pricing", "Forecasting", "E-commerce"],
-      link: null,
-      status: "Tamamlandı"
+      title: "Veri İşleme Workflow'ları",
+      description: "Google Sheets, Airtable, Notion entegrasyonları. Veri toplama, dönüştürme ve raporlama.",
+      tags: ["Data", "Sheets", "Reporting"],
+      category: "Veri"
     }
   ];
 
@@ -55,13 +50,16 @@ const Projects = () => {
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Öne Çıkan Projeler
+            n8n Şablonları
           </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-4">
+            Hazır workflow şablonları ile hemen başlayın
+          </p>
           <div className="w-20 h-1 bg-gradient-accent mx-auto rounded-full" />
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {templates.map((template, index) => (
             <Card 
               key={index} 
               className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/40 transition-all hover:shadow-glow group animate-fade-in"
@@ -69,26 +67,23 @@ const Projects = () => {
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                  <Code2 className="w-6 h-6 text-primary" />
+                  <Workflow className="w-6 h-6 text-primary" />
                 </div>
-                <Badge 
-                  variant={project.status === "Aktif" || project.status === "Devam Ediyor" ? "default" : "secondary"}
-                  className={project.status === "Aktif" || project.status === "Devam Ediyor" ? "bg-primary/20 text-primary border-primary/30" : ""}
-                >
-                  {project.status}
+                <Badge className="bg-primary/20 text-primary border-primary/30">
+                  {template.category}
                 </Badge>
               </div>
 
               <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
-                {project.title}
+                {template.title}
               </h3>
               
               <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
-                {project.description}
+                {template.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tags.map((tag, tagIndex) => (
+              <div className="flex flex-wrap gap-2">
+                {template.tags.map((tag, tagIndex) => (
                   <Badge 
                     key={tagIndex}
                     variant="outline"
@@ -98,20 +93,23 @@ const Projects = () => {
                   </Badge>
                 ))}
               </div>
-
-              {project.link && (
-                <a 
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-primary hover:text-accent transition-colors text-sm font-semibold"
-                >
-                  Projeyi Gör
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              )}
             </Card>
           ))}
+        </div>
+
+        {/* Gumroad CTA */}
+        <div className="text-center animate-fade-in">
+          <Button 
+            size="lg" 
+            className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all text-lg px-8"
+            asChild
+          >
+            <a href="https://aliilhann.gumroad.com/" target="_blank" rel="noopener noreferrer">
+              <ShoppingBag className="w-5 h-5" />
+              Tüm Şablonları Gör
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </Button>
         </div>
       </div>
     </section>

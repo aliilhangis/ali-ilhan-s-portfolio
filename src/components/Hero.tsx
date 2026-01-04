@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Youtube, Mail, ArrowDown } from "lucide-react";
+import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag } from "lucide-react";
 
 const Hero = () => {
   const scrollToSection = (id: string) => {
@@ -8,81 +8,106 @@ const Hero = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-4">
-      {/* Animated background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-background" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(6,182,212,0.1),transparent_50%)]" />
+      {/* Animated background with n8n vibe */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(234,88,12,0.15),transparent_60%)]" />
+      
+      {/* Workflow nodes decoration */}
+      <div className="absolute top-20 left-10 w-4 h-4 rounded-full bg-primary/40 animate-glow-pulse" />
+      <div className="absolute top-40 right-20 w-3 h-3 rounded-full bg-accent/50 animate-glow-pulse" style={{ animationDelay: '0.5s' }} />
+      <div className="absolute bottom-32 left-1/4 w-2 h-2 rounded-full bg-primary/30 animate-glow-pulse" style={{ animationDelay: '1s' }} />
       
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center space-y-8 animate-fade-in">
+          {/* n8n Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 border border-primary/40 rounded-full text-primary font-semibold text-sm animate-glow-pulse">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            n8n Certified Expert
+          </div>
+
           {/* Name with glow effect */}
           <div className="space-y-4">
             <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
-              <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-glow-pulse">
+              <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
                 Ali İlhan
               </span>
             </h1>
-            <div className="flex flex-wrap justify-center gap-2 text-lg md:text-xl text-muted-foreground">
-              <span className="px-4 py-2 bg-card/50 backdrop-blur-sm rounded-full border border-primary/20">
-                Automation Expert
-              </span>
-              <span className="px-4 py-2 bg-card/50 backdrop-blur-sm rounded-full border border-primary/20">
-                AI & No-Code Specialist
-              </span>
-              <span className="px-4 py-2 bg-card/50 backdrop-blur-sm rounded-full border border-primary/20">
-                Co-Founder @ Pinyto
-              </span>
-            </div>
+            <p className="text-2xl md:text-3xl font-semibold text-foreground">
+              n8n Otomasyon Uzmanı
+            </p>
           </div>
 
           {/* Description */}
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            İş süreçlerini 
-            <span className="text-primary font-semibold"> yapay zeka ve otomasyon </span> 
-            ile dönüştüren, no-code/low-code çözümlerle hızlı ve etkili ürünler geliştiren otomasyon uzmanı
+            İş akışlarınızı <span className="text-primary font-semibold">n8n</span> ile otomatikleştirin. 
+            <br className="hidden md:block" />
+            Manuel işleri akıllı workflow'lara dönüştürün.
           </p>
 
-          {/* Social Links */}
+          {/* CTA Buttons */}
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <Button 
-              variant="outline" 
               size="lg" 
-              className="gap-2 group hover:border-primary hover:bg-primary/10 transition-all"
+              className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all text-lg px-8"
               asChild
             >
-              <a href="https://github.com/aliilhangis" target="_blank" rel="noopener noreferrer">
-                <Github className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                GitHub
+              <a href="https://aliilhann.gumroad.com/" target="_blank" rel="noopener noreferrer">
+                <ShoppingBag className="w-5 h-5" />
+                n8n Şablonları
               </a>
             </Button>
             <Button 
               variant="outline" 
               size="lg" 
               className="gap-2 group hover:border-primary hover:bg-primary/10 transition-all"
-              asChild
-            >
-              <a href="https://linkedin.com/in/aliiilhan" target="_blank" rel="noopener noreferrer">
-                <Linkedin className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                LinkedIn
-              </a>
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="gap-2 group hover:border-primary hover:bg-primary/10 transition-all"
-              asChild
-            >
-              <a href="https://youtube.com/@the_aliilhan" target="_blank" rel="noopener noreferrer">
-                <Youtube className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                YouTube
-              </a>
-            </Button>
-            <Button 
-              size="lg" 
-              className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all"
               onClick={() => scrollToSection('contact')}
             >
               <Mail className="w-5 h-5" />
               İletişim
+            </Button>
+          </div>
+
+          {/* Social Links */}
+          <div className="flex flex-wrap justify-center gap-3 pt-4">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="hover:bg-primary/10 hover:text-primary transition-all"
+              asChild
+            >
+              <a href="https://github.com/aliilhangis" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <Github className="w-5 h-5" />
+              </a>
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="hover:bg-primary/10 hover:text-primary transition-all"
+              asChild
+            >
+              <a href="https://linkedin.com/in/aliiilhan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <Linkedin className="w-5 h-5" />
+              </a>
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="hover:bg-primary/10 hover:text-primary transition-all"
+              asChild
+            >
+              <a href="https://youtube.com/@the_aliilhan" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <Youtube className="w-5 h-5" />
+              </a>
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="hover:bg-primary/10 hover:text-primary transition-all"
+              asChild
+            >
+              <a href="https://aliilhann.gumroad.com/" target="_blank" rel="noopener noreferrer" aria-label="Gumroad">
+                <ShoppingBag className="w-5 h-5" />
+              </a>
             </Button>
           </div>
 
