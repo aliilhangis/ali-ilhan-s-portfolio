@@ -1,27 +1,27 @@
 import { Card } from "@/components/ui/card";
-import { Code2, Brain, Rocket, Users } from "lucide-react";
+import { Workflow, Zap, Bot, Settings } from "lucide-react";
 
 const About = () => {
   const highlights = [
     {
-      icon: Brain,
-      title: "İş Süreçleri Otomasyonu",
-      description: "Make, Zapier, N8N ile manuel işleri otomatikleştirip zaman ve maliyet tasarrufu sağlama"
+      icon: Workflow,
+      title: "n8n Workflow Tasarımı",
+      description: "Karmaşık iş süreçlerini görsel workflow'lara dönüştürme ve 400+ entegrasyon"
     },
     {
-      icon: Code2,
-      title: "AI & Chatbot Geliştirme",
-      description: "GPT entegrasyonları ve akıllı chatbot'larla 7/24 müşteri destek çözümleri"
+      icon: Zap,
+      title: "Otomasyon Stratejisi",
+      description: "İşletmenize özel otomasyon yol haritası ve süreç optimizasyonu"
     },
     {
-      icon: Rocket,
-      title: "No-Code Ürün Geliştirme",
-      description: "Adalo, FlutterFlow, Bubble ile hızlı MVP ve prototip geliştirme"
+      icon: Bot,
+      title: "AI Entegrasyonu",
+      description: "GPT, Claude ve diğer AI modellerini n8n workflow'larına entegre etme"
     },
     {
-      icon: Users,
-      title: "Topluluk Etkisi",
-      description: "140K+ YouTube izlenme, 500+ Udemy öğrencisi ile otomasyon bilgisi paylaşımı"
+      icon: Settings,
+      title: "Özel Çözümler",
+      description: "Webhook, API ve custom node'larla tam özelleştirilmiş otomasyonlar"
     }
   ];
 
@@ -32,7 +32,7 @@ const About = () => {
       <div className="container mx-auto max-w-6xl relative z-10">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Hakkımda
+            n8n ile Neler Yapabilirim?
           </h2>
           <div className="w-20 h-1 bg-gradient-accent mx-auto rounded-full" />
         </div>
@@ -40,18 +40,16 @@ const About = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           <div className="space-y-6 animate-slide-up">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              İş süreçlerini otomatikleştirme ve yapay zeka entegrasyonları konusunda uzmanlaşmış 
-              bir otomasyon mimarıyım. Manuel, tekrarlayan işleri akıllı sistemlere dönüştürerek 
-              işletmelerin verimliliğini artırıyorum.
+              <span className="text-primary font-semibold">n8n</span>, açık kaynaklı bir workflow otomasyon platformudur. 
+              Yüzlerce uygulama ve servisi birbirine bağlayarak manuel işlerinizi otomatikleştirmenizi sağlar.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              No-code/low-code platformlar (Adalo, FlutterFlow, Bubble) ve otomasyon araçları 
-              (Make, Zapier, N8N) kullanarak kod yazmadan veya minimal kodla hızlı çözümler 
-              geliştiriyorum. AI chatbot'lar, NLP sistemleri ve akıllı iş akışları tasarlıyorum.
+              E-posta otomasyonundan, CRM senkronizasyonuna, sosyal medya yönetiminden veri 
+              işlemeye kadar her türlü iş akışını <span className="text-primary font-semibold">kod yazmadan</span> tasarlayabilirsiniz.
             </p>
-            <p className="text-lg text-primary font-semibold leading-relaxed">
-              Amacım, teknolojiyi karmaşık olmaktan çıkarıp herkesin erişebileceği, işe yarar 
-              otomasyon çözümlerine dönüştürmek.
+            <p className="text-lg text-foreground font-semibold leading-relaxed">
+              Ben de işletmenizin ihtiyaçlarına göre özel n8n workflow'ları tasarlıyor, 
+              kurulum ve eğitim desteği veriyorum.
             </p>
           </div>
 
