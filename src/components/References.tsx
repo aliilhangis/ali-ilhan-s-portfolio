@@ -14,9 +14,9 @@ const references = [
     description: "Mobile Engagement Platform",
   },
   {
-    name: "Websight",
+    name: "Sparkhub Creative",
     logo: websightLogo,
-    description: "Dijital Pazarlama Ajansı",
+    description: "Dijital Pazarlama",
   },
 ];
 
