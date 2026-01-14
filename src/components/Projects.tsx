@@ -6,10 +6,11 @@ import { ExternalLink, Workflow, ShoppingBag } from "lucide-react";
 const Projects = () => {
   const templates = [
     {
-      title: "E-posta Otomasyon Paketi",
-      description: "Gmail, Outlook entegrasyonları ile otomatik e-posta gönderimi, takip ve sınıflandırma workflow'ları.",
-      tags: ["Gmail", "Outlook", "Automation"],
-      category: "E-posta"
+      title: "Maps & LinkedIn Data Scraper",
+      description: "Google Maps ve LinkedIn'den otomatik veri çekme, email bulma ve lead listesi oluşturma otomasyonu.",
+      tags: ["LinkedIn", "Google Maps", "Lead Gen", "Email"],
+      category: "Scraping",
+      link: "https://app.aliilhan.com.tr/"
     },
     {
       title: "CRM Senkronizasyonu",
@@ -60,40 +61,84 @@ const Projects = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {templates.map((template, index) => (
-            <Card 
-              key={index} 
-              className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/40 transition-all hover:shadow-glow group animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                  <Workflow className="w-6 h-6 text-primary" />
-                </div>
-                <Badge className="bg-primary/20 text-primary border-primary/30">
-                  {template.category}
-                </Badge>
-              </div>
+            template.link ? (
+              <a 
+                key={index}
+                href={template.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                <Card 
+                  className="p-6 h-full bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/40 transition-all hover:shadow-glow group animate-fade-in cursor-pointer"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                      <Workflow className="w-6 h-6 text-primary" />
+                    </div>
+                    <Badge className="bg-primary/20 text-primary border-primary/30">
+                      {template.category}
+                    </Badge>
+                  </div>
 
-              <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
-                {template.title}
-              </h3>
-              
-              <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
-                {template.description}
-              </p>
+                  <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                    {template.title}
+                  </h3>
+                  
+                  <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
+                    {template.description}
+                  </p>
 
-              <div className="flex flex-wrap gap-2">
-                {template.tags.map((tag, tagIndex) => (
-                  <Badge 
-                    key={tagIndex}
-                    variant="outline"
-                    className="text-xs border-primary/30 hover:bg-primary/10"
-                  >
-                    {tag}
+                  <div className="flex flex-wrap gap-2">
+                    {template.tags.map((tag, tagIndex) => (
+                      <Badge 
+                        key={tagIndex}
+                        variant="outline"
+                        className="text-xs border-primary/30 hover:bg-primary/10"
+                      >
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </Card>
+              </a>
+            ) : (
+              <Card 
+                key={index} 
+                className="p-6 bg-card/50 backdrop-blur-sm border-primary/20 hover:border-primary/40 transition-all hover:shadow-glow group animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                    <Workflow className="w-6 h-6 text-primary" />
+                  </div>
+                  <Badge className="bg-primary/20 text-primary border-primary/30">
+                    {template.category}
                   </Badge>
-                ))}
-              </div>
-            </Card>
+                </div>
+
+                <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                  {template.title}
+                </h3>
+                
+                <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
+                  {template.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {template.tags.map((tag, tagIndex) => (
+                    <Badge 
+                      key={tagIndex}
+                      variant="outline"
+                      className="text-xs border-primary/30 hover:bg-primary/10"
+                    >
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </Card>
+            )
           ))}
         </div>
 
