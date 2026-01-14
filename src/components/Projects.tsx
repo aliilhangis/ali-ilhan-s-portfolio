@@ -13,10 +13,10 @@ const Projects = () => {
       link: "https://app.aliilhan.com.tr/"
     },
     {
-      title: "CRM Senkronizasyonu",
-      description: "HubSpot, Pipedrive, Salesforce entegrasyonları. Lead'leri otomatik yakalayın ve takip edin.",
-      tags: ["HubSpot", "CRM", "Lead Management"],
-      category: "Satış"
+      title: "Rakip Analiz Otomasyonu",
+      description: "Rakiplerinizin Instagram, TikTok, X ve Google içeriklerini otomatik çekin. Beğeni, yorum, izlenme verilerini düzenli tablolara aktarın.",
+      tags: ["Sosyal Medya", "Rakip Analizi", "Otomasyon"],
+      category: "Analiz"
     },
     {
       title: "Sosyal Medya Otomasyonu",
