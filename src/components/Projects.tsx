@@ -34,10 +34,11 @@ const Projects = () => {
       link: "https://aliilhann.gumroad.com/l/linkedinsmartdmeklentisi"
     },
     {
-      title: "E-ticaret Otomasyonu",
-      description: "Shopify, WooCommerce sipariş yönetimi, stok takibi ve müşteri bildirimleri.",
-      tags: ["E-commerce", "Shopify", "Orders"],
-      category: "E-ticaret"
+      title: "TikTok Ads Library Scraper",
+      description: "TikTok Ads Library'den kategori, marka veya anahtar kelimeye göre reklam verilerini tek tıkla indirin. n8n & Python entegrasyonuna hazır.",
+      tags: ["TikTok", "Ads", "Scraping", "E-ticaret"],
+      category: "Reklam",
+      link: "https://aliilhann.gumroad.com/l/tiktoktoplureklamindirme"
     },
     {
       title: "Veri İşleme Workflow'ları",
