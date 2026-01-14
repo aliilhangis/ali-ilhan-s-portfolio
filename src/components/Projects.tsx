@@ -27,10 +27,11 @@ const Projects = () => {
       link: "https://aliilhann.gumroad.com/l/sosyalmedyavericek"
     },
     {
-      title: "AI Chatbot Workflow",
-      description: "GPT ve Claude entegrasyonlu akıllı chatbot. Telegram, WhatsApp ve web desteği.",
-      tags: ["AI", "GPT", "Chatbot", "NLP"],
-      category: "AI"
+      title: "LinkedIn Smart DM Eklentisi",
+      description: "Profil bilgilerini otomatik çekin, AI ile kişiselleştirilmiş mesajlar oluşturun. Manuel gönderim = sıfır ban riski.",
+      tags: ["LinkedIn", "AI", "Outreach", "Sales"],
+      category: "Satış",
+      link: "https://aliilhann.gumroad.com/l/linkedinsmartdmeklentisi"
     },
     {
       title: "E-ticaret Otomasyonu",
