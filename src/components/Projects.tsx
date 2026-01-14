@@ -41,12 +41,12 @@ const Projects = () => {
       link: "https://aliilhann.gumroad.com/l/tiktoktoplureklamindirme"
     },
     {
-      title: "Veri İşleme Workflow'ları",
-      description: "Google Sheets, Airtable, Notion entegrasyonları. Veri toplama, dönüştürme ve raporlama.",
-      tags: ["Data", "Sheets", "Reporting"],
-      category: "Veri"
-    }
-  ];
+      title: "TikTok Creative Analyzer",
+      description: "Anahtar kelimeye göre TikTok reklamlarını otomatik tarayın, görselleri indirin, AI ile analiz edin. Hedefleme, hook skoru ve iyileştirme önerileri.",
+      tags: ["TikTok", "AI Analiz", "Creative", "Excel"],
+      category: "Analiz",
+      link: "https://aliilhann.gumroad.com/l/TikTokAdCreativeAnalyzer"
+    }];
 
   return (
     <section id="projects" className="py-24 px-4 relative">
