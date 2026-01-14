@@ -20,10 +20,11 @@ const Projects = () => {
       link: "https://aliilhann.gumroad.com/l/HesapBazliSosyalMedyacekimAraci"
     },
     {
-      title: "Sosyal Medya Otomasyonu",
-      description: "Twitter, LinkedIn, Instagram için otomatik paylaşım ve içerik planlama workflow'ları.",
-      tags: ["Social Media", "Scheduling", "Content"],
-      category: "Pazarlama"
+      title: "Sosyal Medya Arama Aracı",
+      description: "Tek kelimeyle Twitter, Reddit, YouTube, Google, TikTok ve Facebook'ta arama yapın. Tüm sonuçlar otomatik Google Sheets'e kaydedilsin.",
+      tags: ["Arama", "Google Sheets", "Multi-Platform"],
+      category: "Araştırma",
+      link: "https://aliilhann.gumroad.com/l/sosyalmedyavericek"
     },
     {
       title: "AI Chatbot Workflow",
