@@ -10,31 +10,37 @@ const references = [
     name: "izyGrow",
     logo: izygrowLogo,
     description: "Growth Marketing Agency",
+    darkBg: false,
   },
   {
     name: "Sparkhub Creative",
     logo: sparkhubLogo,
     description: "Dijital Pazarlama Ajansı",
+    darkBg: false,
   },
   {
     name: "Websight",
     logo: websightLogo,
     description: "Dijital Pazarlama Ajansı",
+    darkBg: false,
   },
   {
     name: "MisafirQR",
     logo: misafirqrLogo,
     description: "QR Menü Çözümleri",
+    darkBg: false,
   },
   {
     name: "Gümrük.com.tr",
     logo: gumrukcomLogo,
     description: "Gümrük Danışmanlık Hizmetleri",
+    darkBg: true,
   },
   {
     name: "Neweb Tech",
     logo: newebtechLogo,
     description: "Teknoloji Çözümleri",
+    darkBg: true,
   },
 ];
 
@@ -77,7 +83,7 @@ const References = () => {
               key={`${ref.name}-${index}`}
               className="group flex-shrink-0 mx-8"
             >
-              <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-border/50 transition-all duration-300 hover:scale-110 hover:shadow-xl hover:border-primary/30">
+              <div className={`relative backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-border/50 transition-all duration-300 hover:scale-110 hover:shadow-xl hover:border-primary/30 ${ref.darkBg ? 'bg-slate-800' : 'bg-white/95'}`}>
                 {/* Glow effect on hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 
