@@ -1,6 +1,7 @@
 import izygrowLogo from "@/assets/references/izygrow.png";
-import storylyLogo from "@/assets/references/storyly.jpg";
+import sparkhubLogo from "@/assets/references/storyly.jpg";
 import websightLogo from "@/assets/references/websight.png";
+import misafirqrLogo from "@/assets/references/misafirqr.jpeg";
 
 const references = [
   {
@@ -9,14 +10,19 @@ const references = [
     description: "Growth Marketing Agency",
   },
   {
-    name: "Storyly",
-    logo: storylyLogo,
-    description: "Mobile Engagement Platform",
+    name: "Sparkhub Creative",
+    logo: sparkhubLogo,
+    description: "Dijital Pazarlama Ajansı",
   },
   {
     name: "Websight",
     logo: websightLogo,
     description: "Dijital Pazarlama Ajansı",
+  },
+  {
+    name: "MisafirQR",
+    logo: misafirqrLogo,
+    description: "QR Menü Çözümleri",
   },
 ];
 
