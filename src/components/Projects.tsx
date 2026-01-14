@@ -16,7 +16,8 @@ const Projects = () => {
       title: "Rakip Analiz Otomasyonu",
       description: "Rakiplerinizin Instagram, TikTok, X ve Google içeriklerini otomatik çekin. Beğeni, yorum, izlenme verilerini düzenli tablolara aktarın.",
       tags: ["Sosyal Medya", "Rakip Analizi", "Otomasyon"],
-      category: "Analiz"
+      category: "Analiz",
+      link: "https://aliilhann.gumroad.com/l/HesapBazliSosyalMedyacekimAraci"
     },
     {
       title: "Sosyal Medya Otomasyonu",
