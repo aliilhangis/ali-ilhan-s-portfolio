@@ -2,6 +2,8 @@ import izygrowLogo from "@/assets/references/izygrow.png";
 import sparkhubLogo from "@/assets/references/storyly.jpg";
 import websightLogo from "@/assets/references/websight.png";
 import misafirqrLogo from "@/assets/references/misafirqr.jpeg";
+import gumrukcomLogo from "@/assets/references/gumrukcom.png";
+import newebtechLogo from "@/assets/references/newebtech.jfif";
 
 const references = [
   {
@@ -23,6 +25,16 @@ const references = [
     name: "MisafirQR",
     logo: misafirqrLogo,
     description: "QR Menü Çözümleri",
+  },
+  {
+    name: "Gümrük.com.tr",
+    logo: gumrukcomLogo,
+    description: "Gümrük Danışmanlık Hizmetleri",
+  },
+  {
+    name: "Neweb Tech",
+    logo: newebtechLogo,
+    description: "Teknoloji Çözümleri",
   },
 ];
 
