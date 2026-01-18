@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag } from "lucide-react";
+import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase } from "lucide-react";
+import { Link } from "react-router-dom";
 import profileImage from "@/assets/profile.jpeg";
 
 const Hero = () => {
@@ -63,10 +64,10 @@ const Hero = () => {
               className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all text-lg px-8"
               asChild
             >
-              <a href="https://aliilhann.gumroad.com/" target="_blank" rel="noopener noreferrer">
-                <ShoppingBag className="w-5 h-5" />
-                n8n Şablonları
-              </a>
+              <Link to="/portfolio">
+                <Briefcase className="w-5 h-5" />
+                Portföyüm
+              </Link>
             </Button>
             <Button 
               variant="outline" 
