@@ -5,6 +5,7 @@ import Projects from "@/components/Projects";
 import References from "@/components/References";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
@@ -16,6 +17,7 @@ const Index = () => {
       <References />
       <Contact />
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 };
