@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 const WhatsAppButton = () => {
   return (
     <a
-      href="https://wa.me/905452797850?text=Merhaba%2C%20n8n%20otomasyon%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+      href="https://api.whatsapp.com/send?phone=905452797850&text=Merhaba%2C%20n8n%20otomasyon%20hizmeti%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp ile iletişime geç"
