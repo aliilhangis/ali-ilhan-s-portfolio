@@ -61,6 +61,16 @@ const Hero = () => {
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <Button 
               size="lg" 
+              className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all text-lg px-8 animate-pulse hover:animate-none"
+              asChild
+            >
+              <a href="https://calendly.com/aliilhann/new-meeting" target="_blank" rel="noopener noreferrer">
+                <Phone className="w-5 h-5" />
+                Ücretsiz 15 dk Danışmanlık Al
+              </a>
+            </Button>
+            <Button 
+              size="lg" 
               className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all text-lg px-8"
               asChild
             >
