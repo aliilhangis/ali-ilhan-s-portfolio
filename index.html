@@ -64,6 +64,19 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-DF1BBDV6YJ');
+
+      // Google-Agent AI Bot Detection
+      (function() {
+        var ua = navigator.userAgent || "";
+        if (ua.indexOf("Google-Agent") !== -1) {
+          console.log("🤖 AI HIT:", window.location.pathname);
+          gtag('event', 'ai_agent_visit', {
+            'event_category': 'AI Bot',
+            'event_label': window.location.pathname,
+            'user_agent': ua
+          });
+        }
+      })();
     </script>
     <script>
       (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); }; ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('Xbp1oaEqnrXaEdVj');
