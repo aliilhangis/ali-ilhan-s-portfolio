@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase, Phone } from "lucide-react";
+import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase, Phone, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import profileImage from "@/assets/profile.jpeg";
 
@@ -77,6 +77,16 @@ const Hero = () => {
               <Link to="/portfolio">
                 <Briefcase className="w-5 h-5" />
                 Portföyüm
+              </Link>
+            </Button>
+            <Button 
+              size="lg" 
+              className="gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all text-lg px-8"
+              asChild
+            >
+              <Link to="/blog">
+                <BookOpen className="w-5 h-5" />
+                Blog
               </Link>
             </Button>
             <Button 
