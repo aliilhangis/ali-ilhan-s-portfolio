@@ -1,8 +1,51 @@
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Github, Linkedin, Youtube } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Mail, Phone, MapPin, Github, Linkedin, Youtube, Send, Loader2 } from "lucide-react";
+import { toast } from "sonner";
+import { z } from "zod";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({ ad: "", soyad: "", email: "", sirket: "" });
+  const [loading, setLoading] = useState(false);
+
+  const formSchema = z.object({
+    ad: z.string().trim().min(1, "Ad gerekli").max(50),
+    soyad: z.string().trim().min(1, "Soyad gerekli").max(50),
+    email: z.string().trim().email("Geçerli bir email girin").max(255),
+    sirket: z.string().trim().min(1, "Şirket gerekli").max(100),
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = formSchema.safeParse(formData);
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0].message);
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch("https://rcxb034w.rpcld.net/webhook/musterigeldi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...parsed.data,
+          source: "aliilhan.com.tr",
+          timestamp: new Date().toISOString(),
+        }),
+      });
+      if (!res.ok) throw new Error("Network error");
+      toast.success("Talebiniz alındı! En kısa sürede dönüş yapacağım.");
+      setFormData({ ad: "", soyad: "", email: "", sirket: "" });
+    } catch (err) {
+      toast.error("Bir hata oluştu, lütfen tekrar deneyin.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const contactInfo = [
     {
       icon: Mail,
@@ -84,6 +127,82 @@ const Contact = () => {
             </Card>
           ))}
         </div>
+
+        <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 mb-12 animate-fade-in">
+          <div className="text-center mb-6">
+            <h3 className="text-2xl font-bold mb-2 text-foreground">Hemen İletişime Geçin</h3>
+            <p className="text-muted-foreground">
+              Formu doldurun, otomasyon projeniz için size özel teklif hazırlayalım.
+            </p>
+          </div>
+          <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="ad">Ad</Label>
+                <Input
+                  id="ad"
+                  value={formData.ad}
+                  onChange={(e) => setFormData({ ...formData, ad: e.target.value })}
+                  placeholder="Adınız"
+                  maxLength={50}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="soyad">Soyad</Label>
+                <Input
+                  id="soyad"
+                  value={formData.soyad}
+                  onChange={(e) => setFormData({ ...formData, soyad: e.target.value })}
+                  placeholder="Soyadınız"
+                  maxLength={50}
+                  required
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="ornek@sirket.com"
+                maxLength={255}
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="sirket">Şirket</Label>
+              <Input
+                id="sirket"
+                value={formData.sirket}
+                onChange={(e) => setFormData({ ...formData, sirket: e.target.value })}
+                placeholder="Şirket adınız"
+                maxLength={100}
+                required
+              />
+            </div>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={loading}
+              className="w-full gap-2 bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all"
+            >
+              {loading ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Gönderiliyor...
+                </>
+              ) : (
+                <>
+                  <Send className="w-5 h-5" />
+                  Gönder
+                </>
+              )}
+            </Button>
+          </form>
+        </Card>
 
         <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 text-center animate-fade-in">
           <h3 className="text-2xl font-bold mb-4 text-foreground">Sosyal Medya</h3>
