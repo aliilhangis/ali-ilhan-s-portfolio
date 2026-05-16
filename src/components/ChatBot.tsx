@@ -3,7 +3,7 @@ import { MessageSquare, X, Send, Loader2 } from "lucide-react";
 
 type Msg = { role: "user" | "bot"; content: string };
 
-const WEBHOOK = "https://rcxb034w.rpcld.net/webhook-test/chat";
+const WEBHOOK = "https://rcxb034w.rpcld.net/webhook/chat";
 const STORAGE_KEY = "aliilhan_chat_v1";
 const SESSION_KEY = "aliilhan_chat_session";
 
