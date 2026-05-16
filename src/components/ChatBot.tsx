@@ -68,25 +68,32 @@ const ChatBot = () => {
           timestamp: new Date().toISOString(),
         }),
       });
-      const ct = res.headers.get("content-type") || "";
+      const raw = await res.text();
       let reply = "";
-      if (ct.includes("application/json")) {
-        const data = await res.json();
-        reply =
-          (typeof data === "string" && data) ||
-          data.reply ||
-          data.output ||
-          data.message ||
-          data.text ||
-          data.answer ||
-          (Array.isArray(data) && (data[0]?.output || data[0]?.reply || data[0]?.message)) ||
-          "";
-      } else {
-        reply = await res.text();
+      if (raw) {
+        try {
+          const data = JSON.parse(raw);
+          const pick = (d: any): string =>
+            (typeof d === "string" && d) ||
+            d?.reply ||
+            d?.output ||
+            d?.message ||
+            d?.text ||
+            d?.answer ||
+            (Array.isArray(d) ? pick(d[0]) : "") ||
+            "";
+          reply = pick(data);
+        } catch {
+          reply = raw;
+        }
       }
-      if (!reply) reply = "Mesajınız alındı, en kısa sürede dönüş yapılacak.";
+      if (!reply) {
+        reply =
+          "Şu an test modundayım, mesajınız alındı. Hızlı yanıt için WhatsApp'tan yazabilirsiniz.";
+      }
       setMessages((m) => [...m, { role: "bot", content: reply }]);
-    } catch {
+    } catch (err) {
+      console.error("Chat webhook error:", err);
       setMessages((m) => [
         ...m,
         { role: "bot", content: "Bağlantı hatası oluştu, lütfen tekrar deneyin." },
