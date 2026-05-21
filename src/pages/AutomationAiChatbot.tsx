@@ -19,6 +19,12 @@ import {
   Loader2,
   Mail,
   Sparkles,
+  MousePointerClick,
+  Move3d,
+  ZoomIn,
+  ArrowDownToLine,
+  Cpu,
+  Database,
 } from "lucide-react";
 
 type NodeId = "webhook" | "input" | "agent" | "format" | "respond";
@@ -29,140 +35,329 @@ interface NodeDef {
   type: string;
   color: string;
   position: [number, number, number];
-  size?: number;
+  scale?: number;
   Icon: typeof Radio;
 }
 
 const NODES: NodeDef[] = [
-  { id: "webhook", label: "Webhook", type: "TRIGGER", color: "#7c3aed", position: [-6, 0.6, 0.5], Icon: Radio },
-  { id: "input", label: "Input Hazırla", type: "CODE", color: "#2563eb", position: [-3, 0.2, 1.2], Icon: Code2 },
-  { id: "agent", label: "AI Agent", type: "AI CORE", color: "#059669", position: [0, 0.4, 1.6], size: 1.4, Icon: Brain },
-  { id: "format", label: "Yanıtı Formatla", type: "CODE", color: "#2563eb", position: [3, 0.2, 1.2], Icon: FileCheck2 },
-  { id: "respond", label: "Respond to Webhook", type: "OUTPUT", color: "#7c3aed", position: [6, 0.6, 0.5], Icon: Send },
+  { id: "webhook", label: "Webhook", type: "TRIGGER", color: "#7c3aed", position: [-7, 0, 0], Icon: Radio },
+  { id: "input", label: "Input Hazırla", type: "CODE", color: "#2563eb", position: [-3.5, 0, 0], Icon: Code2 },
+  { id: "agent", label: "AI Agent", type: "AI CORE", color: "#059669", position: [0, 0, 0], scale: 1.25, Icon: Brain },
+  { id: "format", label: "Yanıtı Formatla", type: "CODE", color: "#2563eb", position: [3.5, 0, 0], Icon: FileCheck2 },
+  { id: "respond", label: "Respond to Webhook", type: "OUTPUT", color: "#7c3aed", position: [7, 0, 0], Icon: Send },
 ];
 
-const SUB_NODES = [
-  { label: "Claude Sonnet 4.6", color: "#f97316", position: [-0.9, -1.6, 1.6] as [number, number, number] },
-  { label: "Window Buffer Memory", color: "#14b8a6", position: [0.9, -1.6, 1.6] as [number, number, number] },
+const SUB_NODES: { label: string; color: string; position: [number, number, number]; Icon: typeof Radio }[] = [
+  { label: "Claude Sonnet 4.6", color: "#f97316", position: [-1.2, -2.4, 0], Icon: Cpu },
+  { label: "Window Buffer Memory", color: "#14b8a6", position: [1.2, -2.4, 0], Icon: Database },
 ];
 
-const NODE_INFO: Record<NodeId, { title: string; description: string; detail: string }> = {
+const NODE_INFO: Record<NodeId, { title: string; description: string; detail: string; color: string }> = {
   webhook: {
     title: "Webhook — Tetikleyici",
     description:
       "POST /chat adresini dinler. Dışarıdan gelen her mesaj buradan girer. sessionId ile hangi kullanıcının konuştuğunu takip eder.",
     detail: "HTTP Method: POST | Path: /chat | CORS: Açık",
+    color: "#7c3aed",
   },
   input: {
     title: "Input Hazırla — Veri Temizleme",
     description:
       "Gelen request body'sinden message ve sessionId alanlarını çeker. Boş mesaj gelirse workflow durur ve hata döner.",
     detail: "Node tipi: Code | Dil: JavaScript",
+    color: "#2563eb",
   },
   agent: {
     title: "AI Agent — Yapay Zeka Merkezi",
     description:
       "Tüm zekânın toplandığı yer. Sistem promptu Ali İlhan'ın hizmetleriyle dolu. Her mesajı Claude'a iletir, hafızayla konuşma geçmişini korur.",
     detail: "Model: Claude Sonnet 4.6 | Hafıza: Window Buffer | Tip: Conversational Agent",
+    color: "#059669",
   },
   format: {
     title: "Yanıtı Formatla — Çıktı Şekillendirme",
     description:
       "AI'dan gelen ham metni JSON formatına dönüştürür. reply, success ve timestamp alanlarını ekler.",
     detail: "Çıktı: { reply, success, timestamp }",
+    color: "#2563eb",
   },
   respond: {
     title: "Respond to Webhook — Son Nokta",
     description:
       "Formatlanmış JSON'u kullanıcıya gönderir. CORS header'larını ekleyerek her platformdan erişime izin verir.",
     detail: "Content-Type: application/json | CORS: * (tüm origin'ler)",
+    color: "#7c3aed",
   },
 };
 
-function WorkflowNode({
+/** n8n-styled HTML node rendered inside 3D space via drei <Html transform>. */
+function N8nNode({
   node,
-  active,
-  pulsing,
   selected,
+  pulsing,
   onSelect,
 }: {
   node: NodeDef;
-  active: boolean;
-  pulsing: boolean;
   selected: boolean;
+  pulsing: boolean;
   onSelect: (id: NodeId) => void;
 }) {
-  const ref = useRef<THREE.Group>(null);
-  const meshRef = useRef<THREE.Mesh>(null);
+  const groupRef = useRef<THREE.Group>(null);
+  const [hovered, setHovered] = useState(false);
   const seed = useMemo(() => Math.random() * Math.PI * 2, []);
-  const size = node.size ?? 1;
+  const scale = node.scale ?? 1;
+  const { Icon } = node;
 
   useFrame((state) => {
-    if (ref.current) {
-      ref.current.position.y = node.position[1] + Math.sin(state.clock.elapsedTime * 1.2 + seed) * 0.15;
-      ref.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.4 + seed) * 0.08;
-    }
-    if (meshRef.current) {
-      const mat = meshRef.current.material as THREE.MeshStandardMaterial;
-      const baseEmissive = selected ? 1.2 : 0.5;
-      const pulse = pulsing ? 1.5 + Math.sin(state.clock.elapsedTime * 8) * 0.6 : 0;
-      mat.emissiveIntensity = baseEmissive + pulse;
+    if (groupRef.current) {
+      groupRef.current.position.y = node.position[1] + Math.sin(state.clock.elapsedTime * 1.1 + seed) * 0.08;
     }
   });
 
+  const glow = hovered || selected || pulsing;
+
   return (
-    <group ref={ref} position={node.position}>
-      <mesh
-        ref={meshRef}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect(node.id);
-        }}
-        onPointerOver={(e) => {
-          e.stopPropagation();
-          document.body.style.cursor = "pointer";
-        }}
-        onPointerOut={() => {
-          document.body.style.cursor = "auto";
-        }}
+    <group ref={groupRef} position={node.position}>
+      <Html
+        transform
+        distanceFactor={6}
+        center
+        zIndexRange={[10, 0]}
+        style={{ pointerEvents: "auto" }}
       >
-        <boxGeometry args={[1.4 * size, 1.4 * size, 0.25 * size]} />
-        <meshStandardMaterial
-          color={node.color}
-          emissive={node.color}
-          emissiveIntensity={0.5}
-          metalness={0.4}
-          roughness={0.3}
-        />
-      </mesh>
-      <Html center distanceFactor={8} position={[0, 0, 0.2]} style={{ pointerEvents: "none" }}>
-        <div className="text-center text-white select-none" style={{ width: 120 }}>
-          <div className="text-[10px] tracking-widest opacity-70 font-mono">{node.type}</div>
-          <div className="text-sm font-bold leading-tight">{node.label}</div>
+        <div
+          onClick={(e) => {
+            e.stopPropagation();
+            onSelect(node.id);
+          }}
+          onPointerEnter={() => {
+            setHovered(true);
+            document.body.style.cursor = "pointer";
+          }}
+          onPointerLeave={() => {
+            setHovered(false);
+            document.body.style.cursor = "auto";
+          }}
+          style={{
+            transform: `scale(${scale})`,
+            transformOrigin: "center",
+            transition: "filter 200ms ease, box-shadow 200ms ease",
+            filter: glow ? "brightness(1.15)" : "brightness(1)",
+            boxShadow: glow ? `0 0 24px ${node.color}, 0 0 60px ${node.color}66` : `0 4px 14px rgba(0,0,0,0.5)`,
+            borderRadius: 10,
+          }}
+        >
+          <div
+            style={{
+              position: "relative",
+              width: 168,
+              height: 64,
+              background: "#1a1a2e",
+              border: `1px solid ${glow ? node.color : "#2a2a44"}`,
+              borderRadius: 10,
+              display: "flex",
+              alignItems: "center",
+              overflow: "hidden",
+              fontFamily:
+                "ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif",
+              cursor: "pointer",
+              animation: pulsing ? "n8nPulse 0.9s ease-in-out infinite" : undefined,
+            }}
+          >
+            {/* left color strip */}
+            <div
+              style={{
+                width: 6,
+                height: "100%",
+                background: node.color,
+                flexShrink: 0,
+              }}
+            />
+            {/* icon */}
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 8,
+                background: `${node.color}22`,
+                border: `1px solid ${node.color}55`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                marginLeft: 10,
+                flexShrink: 0,
+              }}
+            >
+              <Icon size={16} color={node.color} />
+            </div>
+            {/* text */}
+            <div style={{ marginLeft: 10, marginRight: 10, minWidth: 0, flex: 1 }}>
+              <div
+                style={{
+                  color: "#ffffff",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  lineHeight: 1.15,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {node.label}
+              </div>
+              <div
+                style={{
+                  color: "#8b8ba8",
+                  fontSize: 10,
+                  fontWeight: 600,
+                  letterSpacing: "0.08em",
+                  marginTop: 2,
+                }}
+              >
+                {node.type}
+              </div>
+            </div>
+
+            {/* input port */}
+            <div
+              style={{
+                position: "absolute",
+                left: -6,
+                top: "50%",
+                transform: "translateY(-50%)",
+                width: 12,
+                height: 12,
+                borderRadius: "50%",
+                background: "#1a1a2e",
+                border: `2px solid ${node.color}`,
+              }}
+            />
+            {/* output port */}
+            <div
+              style={{
+                position: "absolute",
+                right: -6,
+                top: "50%",
+                transform: "translateY(-50%)",
+                width: 12,
+                height: 12,
+                borderRadius: "50%",
+                background: node.color,
+                border: `2px solid ${node.color}`,
+                boxShadow: `0 0 8px ${node.color}`,
+              }}
+            />
+
+            {/* hover tooltip */}
+            {hovered && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: -28,
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  background: "rgba(15,15,30,0.95)",
+                  color: "#fff",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  padding: "4px 10px",
+                  borderRadius: 6,
+                  border: `1px solid ${node.color}`,
+                  whiteSpace: "nowrap",
+                  pointerEvents: "none",
+                }}
+              >
+                Detay için tıkla ↓
+              </div>
+            )}
+          </div>
         </div>
       </Html>
     </group>
   );
 }
 
-function SubNode({ label, color, position }: { label: string; color: string; position: [number, number, number] }) {
-  const ref = useRef<THREE.Mesh>(null);
+function SubNodeCard({
+  label,
+  color,
+  position,
+  Icon,
+}: {
+  label: string;
+  color: string;
+  position: [number, number, number];
+  Icon: typeof Radio;
+}) {
+  const ref = useRef<THREE.Group>(null);
   const seed = useMemo(() => Math.random() * Math.PI * 2, []);
   useFrame((s) => {
     if (ref.current) {
-      ref.current.position.y = position[1] + Math.sin(s.clock.elapsedTime * 1.5 + seed) * 0.1;
-      ref.current.rotation.y = s.clock.elapsedTime * 0.5;
+      ref.current.position.y = position[1] + Math.sin(s.clock.elapsedTime * 1.3 + seed) * 0.06;
     }
   });
   return (
-    <group position={position}>
-      <mesh ref={ref}>
-        <sphereGeometry args={[0.35, 24, 24]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.8} />
-      </mesh>
-      <Html center distanceFactor={8} position={[0, -0.6, 0]} style={{ pointerEvents: "none" }}>
-        <div className="text-[11px] font-semibold text-white whitespace-nowrap bg-black/60 px-2 py-0.5 rounded backdrop-blur">
-          {label}
+    <group ref={ref} position={position}>
+      <Html transform distanceFactor={6} center style={{ pointerEvents: "none" }}>
+        <div
+          style={{
+            width: 134,
+            height: 44,
+            background: "#15152a",
+            border: `1px solid ${color}66`,
+            borderRadius: 8,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 10px",
+            gap: 8,
+            boxShadow: `0 0 18px ${color}33`,
+            fontFamily:
+              "ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif",
+          }}
+        >
+          <div
+            style={{
+              width: 24,
+              height: 24,
+              borderRadius: 6,
+              background: `${color}22`,
+              border: `1px solid ${color}55`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
+          >
+            <Icon size={13} color={color} />
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                color: "#fff",
+                fontSize: 11,
+                fontWeight: 700,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {label}
+            </div>
+            <div style={{ color: "#7a7a96", fontSize: 9, fontWeight: 600, letterSpacing: "0.06em" }}>SUB</div>
+          </div>
+          {/* top input port */}
+          <div
+            style={{
+              position: "absolute",
+              top: -5,
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              background: "#15152a",
+              border: `2px solid ${color}`,
+            }}
+          />
         </div>
       </Html>
     </group>
@@ -172,42 +367,61 @@ function SubNode({ label, color, position }: { label: string; color: string; pos
 function Connector({
   from,
   to,
-  color = "#f97316",
+  color = "#5a5a7a",
   flowing,
+  vertical = false,
 }: {
   from: [number, number, number];
   to: [number, number, number];
   color?: string;
   flowing: boolean;
+  vertical?: boolean;
 }) {
   const points = useMemo(() => {
     const start = new THREE.Vector3(...from);
     const end = new THREE.Vector3(...to);
-    const mid = start.clone().lerp(end, 0.5);
-    mid.y += 0.6;
-    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-    return curve.getPoints(40);
-  }, [from, to]);
+    let c1: THREE.Vector3;
+    let c2: THREE.Vector3;
+    if (vertical) {
+      c1 = new THREE.Vector3(start.x, start.y - 0.6, start.z);
+      c2 = new THREE.Vector3(end.x, end.y + 0.6, end.z);
+    } else {
+      const dx = (end.x - start.x) * 0.45;
+      c1 = new THREE.Vector3(start.x + dx, start.y, start.z);
+      c2 = new THREE.Vector3(end.x - dx, end.y, end.z);
+    }
+    const curve = new THREE.CubicBezierCurve3(start, c1, c2, end);
+    return curve.getPoints(60);
+  }, [from, to, vertical]);
 
   const lineGeom = useMemo(() => new THREE.BufferGeometry().setFromPoints(points), [points]);
-
   const particleRef = useRef<THREE.Mesh>(null);
-  const t = useRef(0);
+  const t = useRef(Math.random());
+
   useFrame((_, delta) => {
-    t.current = (t.current + delta * (flowing ? 1.4 : 0.35)) % 1;
+    t.current = (t.current + delta * (flowing ? 1.2 : 0.3)) % 1;
     if (particleRef.current) {
-      const idx = Math.floor(t.current * (points.length - 1));
+      const idx = Math.min(points.length - 1, Math.floor(t.current * (points.length - 1)));
       const p = points[idx];
       particleRef.current.position.set(p.x, p.y, p.z);
+      const mat = particleRef.current.material as THREE.MeshStandardMaterial;
+      mat.emissiveIntensity = flowing ? 3 : 1.2;
     }
   });
 
   return (
     <group>
-      <primitive object={new THREE.Line(lineGeom, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.45 }))} />
+      <primitive
+        object={
+          new THREE.Line(
+            lineGeom,
+            new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.55 })
+          )
+        }
+      />
       <mesh ref={particleRef}>
         <sphereGeometry args={[0.08, 12, 12]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={2} />
+        <meshStandardMaterial color="#ffffff" emissive={"#ffffff"} emissiveIntensity={1.5} />
       </mesh>
     </group>
   );
@@ -226,35 +440,39 @@ function Scene({
 }) {
   return (
     <>
-      <ambientLight intensity={0.4} />
-      <pointLight position={[10, 10, 10]} intensity={1} color="#ffaa55" />
-      <pointLight position={[-10, -5, 5]} intensity={0.6} color="#7c3aed" />
+      <ambientLight intensity={0.6} />
+      <pointLight position={[10, 10, 10]} intensity={0.8} color="#ffaa55" />
+      <pointLight position={[-10, -5, 5]} intensity={0.5} color="#7c3aed" />
 
       {NODES.map((n) => (
-        <WorkflowNode
+        <N8nNode
           key={n.id}
           node={n}
-          active
-          pulsing={pulsingId === n.id}
           selected={selected === n.id}
+          pulsing={pulsingId === n.id}
           onSelect={onSelect}
         />
       ))}
 
       {SUB_NODES.map((s) => (
-        <SubNode key={s.label} {...s} />
+        <SubNodeCard key={s.label} {...s} />
       ))}
 
-      {/* connectors between main nodes */}
+      {/* horizontal main flow connectors */}
       {NODES.slice(0, -1).map((n, i) => (
-        <Connector key={n.id} from={n.position} to={NODES[i + 1].position} flowing={flowing} />
+        <Connector
+          key={n.id}
+          from={[n.position[0] + 1.4, n.position[1], n.position[2]]}
+          to={[NODES[i + 1].position[0] - 1.4, NODES[i + 1].position[1], NODES[i + 1].position[2]]}
+          flowing={flowing}
+        />
       ))}
 
-      {/* agent -> sub nodes */}
-      <Connector from={[0, 0.4, 1.6]} to={SUB_NODES[0].position} color="#f97316" flowing={flowing} />
-      <Connector from={[0, 0.4, 1.6]} to={SUB_NODES[1].position} color="#14b8a6" flowing={flowing} />
+      {/* agent -> sub nodes (vertical) */}
+      <Connector from={[0, -0.6, 0]} to={SUB_NODES[0].position} color="#f97316" flowing={flowing} vertical />
+      <Connector from={[0, -0.6, 0]} to={SUB_NODES[1].position} color="#14b8a6" flowing={flowing} vertical />
 
-      <OrbitControls enablePan={false} minDistance={6} maxDistance={20} />
+      <OrbitControls enablePan={false} minDistance={8} maxDistance={22} />
     </>
   );
 }
@@ -284,7 +502,7 @@ const AutomationAiChatbot = () => {
     for (const id of order) {
       setPulsingId(id);
       setSelected(id);
-      await new Promise((r) => setTimeout(r, 300));
+      await new Promise((r) => setTimeout(r, 320));
     }
     setPulsingId(null);
     await new Promise((r) => setTimeout(r, 200));
@@ -306,6 +524,19 @@ const AutomationAiChatbot = () => {
         <link rel="canonical" href="https://www.aliilhan.com.tr/automations/ai-chatbot" />
       </Helmet>
 
+      {/* keyframes for n8n-style pulse */}
+      <style>{`
+        @keyframes n8nPulse {
+          0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+          50% { box-shadow: 0 0 0 6px transparent; }
+        }
+        @keyframes slideUpFade {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .panel-slide-up { animation: slideUpFade 350ms cubic-bezier(0.16, 1, 0.3, 1); }
+      `}</style>
+
       <div className="min-h-screen bg-background">
         {/* Header */}
         <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border/50">
@@ -322,7 +553,7 @@ const AutomationAiChatbot = () => {
           </div>
         </header>
 
-        {/* Hero / Intro */}
+        {/* Hero */}
         <section className="px-4 pt-12 pb-6">
           <div className="container mx-auto max-w-6xl">
             <div className="flex items-center gap-2 text-primary text-sm font-semibold mb-3">
@@ -345,34 +576,97 @@ const AutomationAiChatbot = () => {
           </div>
         </section>
 
+        {/* Hint bar */}
+        <section className="px-4">
+          <div className="container mx-auto max-w-6xl">
+            <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-primary text-xs font-semibold">
+                <MousePointerClick className="w-3.5 h-3.5" />
+                Node'lara tıkla → detay gör
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/70 border border-border text-foreground/80 text-xs font-semibold backdrop-blur">
+                <Move3d className="w-3.5 h-3.5" />
+                Sürükle → döndür
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card/70 border border-border text-foreground/80 text-xs font-semibold backdrop-blur">
+                <ZoomIn className="w-3.5 h-3.5" />
+                Scroll → zoom
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 3D Canvas */}
         <section className="px-4">
           <div className="container mx-auto max-w-6xl">
             <div
               className="relative rounded-2xl overflow-hidden border border-primary/20 shadow-[0_0_60px_hsl(var(--primary)/0.15)]"
-              style={{ height: 500, background: "#080810" }}
+              style={{
+                height: 500,
+                background:
+                  "radial-gradient(ellipse at center, #14142a 0%, #080810 70%)",
+              }}
             >
-              <Canvas camera={{ position: [0, 2, 12], fov: 55 }}>
+              {/* subtle grid background */}
+              <div
+                className="absolute inset-0 opacity-30 pointer-events-none"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(124,58,237,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.08) 1px, transparent 1px)",
+                  backgroundSize: "40px 40px",
+                }}
+              />
+              <Canvas camera={{ position: [0, 0, 14], fov: 50 }}>
                 <Suspense fallback={null}>
                   <Scene selected={selected} pulsingId={pulsingId} flowing={flowing} onSelect={setSelected} />
                 </Suspense>
               </Canvas>
-              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-md bg-black/50 backdrop-blur border border-white/10 text-xs text-white/70 font-mono pointer-events-none">
-                Mouse ile döndür · Scroll ile yakınlaş · Node'lara tıkla
+
+              {/* floating bottom hint */}
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 border border-white/10 text-[11px] text-white/70 font-medium backdrop-blur pointer-events-none">
+                <ArrowDownToLine className="w-3 h-3" />
+                Bir node seç, detayı aşağıda görünsün
               </div>
             </div>
 
             {/* Info panel */}
             {info && (
-              <Card className="mt-4 p-6 bg-card/60 backdrop-blur border-primary/30 animate-fade-in">
+              <Card
+                key={selected}
+                className="panel-slide-up mt-4 p-6 bg-card/70 backdrop-blur border-primary/30"
+              >
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
-                    <Brain className="w-5 h-5 text-primary" />
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border"
+                    style={{
+                      background: `${info.color}22`,
+                      borderColor: `${info.color}55`,
+                    }}
+                  >
+                    <span
+                      className="w-3 h-3 rounded-full"
+                      style={{
+                        background: info.color,
+                        boxShadow: `0 0 12px ${info.color}`,
+                      }}
+                    />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold text-foreground mb-2">{info.title}</h3>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-3 flex-wrap mb-2">
+                      <h3 className="text-xl font-bold text-foreground">{info.title}</h3>
+                      <span className="text-xs text-muted-foreground italic">
+                        ← Başka bir node seç
+                      </span>
+                    </div>
                     <p className="text-muted-foreground leading-relaxed mb-3">{info.description}</p>
-                    <div className="text-xs font-mono text-primary/90 bg-primary/10 border border-primary/20 rounded px-3 py-2 inline-block">
+                    <div
+                      className="text-xs font-mono rounded px-3 py-2 inline-block border"
+                      style={{
+                        background: `${info.color}15`,
+                        borderColor: `${info.color}40`,
+                        color: info.color,
+                      }}
+                    >
                       {info.detail}
                     </div>
                   </div>
@@ -428,7 +722,7 @@ const AutomationAiChatbot = () => {
               )}
 
               {response && (
-                <div className="mt-6 rounded-lg overflow-hidden border border-primary/20 bg-[#0a0a12] animate-fade-in">
+                <div className="mt-6 rounded-lg overflow-hidden border border-primary/20 bg-[#0a0a12] panel-slide-up">
                   <div className="flex items-center gap-2 px-4 py-2 bg-black/40 border-b border-white/5">
                     <div className="w-3 h-3 rounded-full bg-red-500/70" />
                     <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
