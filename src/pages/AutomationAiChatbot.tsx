@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Html } from "@react-three/drei";
+import { OrbitControls, Html, Line } from "@react-three/drei";
 import * as THREE from "three";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -367,7 +367,7 @@ function SubNodeCard({
 function Connector({
   from,
   to,
-  color = "#a78bfa",
+  color = "#b8b8d0",
   flowing,
   vertical = false,
 }: {
@@ -383,61 +383,54 @@ function Connector({
     let c1: THREE.Vector3;
     let c2: THREE.Vector3;
     if (vertical) {
-      c1 = new THREE.Vector3(start.x, start.y - 0.6, start.z);
-      c2 = new THREE.Vector3(end.x, end.y + 0.6, end.z);
+      const dy = (end.y - start.y) * 0.5;
+      c1 = new THREE.Vector3(start.x, start.y + dy, start.z);
+      c2 = new THREE.Vector3(end.x, end.y - dy, end.z);
     } else {
-      const dx = (end.x - start.x) * 0.5;
+      // n8n-style horizontal S-curve: control points pulled horizontally
+      const dx = Math.max(0.6, (end.x - start.x) * 0.55);
       c1 = new THREE.Vector3(start.x + dx, start.y, start.z);
       c2 = new THREE.Vector3(end.x - dx, end.y, end.z);
     }
     return new THREE.CubicBezierCurve3(start, c1, c2, end);
   }, [from, to, vertical]);
 
-  const points = useMemo(() => curve.getPoints(60), [curve]);
-  const tubeGeom = useMemo(() => new THREE.TubeGeometry(curve, 64, 0.045, 12, false), [curve]);
-  const tubeGlowGeom = useMemo(() => new THREE.TubeGeometry(curve, 64, 0.11, 12, false), [curve]);
+  const points = useMemo(() => curve.getPoints(64), [curve]);
+  const lineRef = useRef<any>(null);
 
-  const particleRef = useRef<THREE.Mesh>(null);
-  const particleGlowRef = useRef<THREE.Mesh>(null);
-  const t = useRef(Math.random());
-
+  // animated dash offset when flowing — gives n8n's "data running" feel
   useFrame((_, delta) => {
-    t.current = (t.current + delta * (flowing ? 1.4 : 0.45)) % 1;
-    if (particleRef.current && particleGlowRef.current) {
-      const idx = Math.min(points.length - 1, Math.floor(t.current * (points.length - 1)));
-      const p = points[idx];
-      particleRef.current.position.set(p.x, p.y, p.z);
-      particleGlowRef.current.position.set(p.x, p.y, p.z);
-      const mat = particleRef.current.material as THREE.MeshStandardMaterial;
-      mat.emissiveIntensity = flowing ? 3.5 : 1.8;
+    if (lineRef.current?.material && flowing) {
+      lineRef.current.material.dashOffset =
+        (lineRef.current.material.dashOffset ?? 0) - delta * 1.2;
     }
   });
 
   return (
     <group>
-      {/* soft outer glow */}
-      <mesh geometry={tubeGlowGeom}>
-        <meshBasicMaterial color={color} transparent opacity={0.18} depthWrite={false} />
-      </mesh>
-      {/* solid pipe */}
-      <mesh geometry={tubeGeom}>
-        <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={flowing ? 1.4 : 0.8}
-          metalness={0.3}
-          roughness={0.4}
+      {/* idle base line — thin, light gray, always visible */}
+      <Line
+        points={points}
+        color={color}
+        lineWidth={2.2}
+        transparent
+        opacity={0.85}
+      />
+      {/* flowing overlay — animated dashed line on top, only when active */}
+      {flowing && (
+        <Line
+          ref={lineRef}
+          points={points}
+          color="#ffffff"
+          lineWidth={2.8}
+          dashed
+          dashScale={6}
+          dashSize={0.25}
+          gapSize={0.15}
+          transparent
+          opacity={0.95}
         />
-      </mesh>
-      {/* traveling particle glow */}
-      <mesh ref={particleGlowRef}>
-        <sphereGeometry args={[0.22, 16, 16]} />
-        <meshBasicMaterial color={color} transparent opacity={0.35} depthWrite={false} />
-      </mesh>
-      <mesh ref={particleRef}>
-        <sphereGeometry args={[0.1, 16, 16]} />
-        <meshStandardMaterial color="#ffffff" emissive={"#ffffff"} emissiveIntensity={2} />
-      </mesh>
+      )}
     </group>
   );
 }
