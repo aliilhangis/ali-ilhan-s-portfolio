@@ -477,15 +477,27 @@ function Scene({
       {NODES.slice(0, -1).map((n, i) => (
         <Connector
           key={n.id}
-          from={[n.position[0] + 1.4, n.position[1], n.position[2]]}
-          to={[NODES[i + 1].position[0] - 1.4, NODES[i + 1].position[1], NODES[i + 1].position[2]]}
+          from={[n.position[0] + 0.95, n.position[1], n.position[2]]}
+          to={[NODES[i + 1].position[0] - 0.95, NODES[i + 1].position[1], NODES[i + 1].position[2]]}
           flowing={flowing}
         />
       ))}
 
       {/* agent -> sub nodes (vertical) */}
-      <Connector from={[0, -0.6, 0]} to={SUB_NODES[0].position} color="#f97316" flowing={flowing} vertical />
-      <Connector from={[0, -0.6, 0]} to={SUB_NODES[1].position} color="#14b8a6" flowing={flowing} vertical />
+      <Connector
+        from={[0, -0.4, 0]}
+        to={[SUB_NODES[0].position[0], SUB_NODES[0].position[1] + 0.35, SUB_NODES[0].position[2]]}
+        color="#f97316"
+        flowing={flowing}
+        vertical
+      />
+      <Connector
+        from={[0, -0.4, 0]}
+        to={[SUB_NODES[1].position[0], SUB_NODES[1].position[1] + 0.35, SUB_NODES[1].position[2]]}
+        color="#14b8a6"
+        flowing={flowing}
+        vertical
+      />
 
       <OrbitControls enablePan={false} minDistance={8} maxDistance={22} />
     </>
