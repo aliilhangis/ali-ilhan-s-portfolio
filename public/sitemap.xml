@@ -25,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aliilhan.com.tr/automations/ai-chatbot</loc>
+    <lastmod>2025-05-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://app.aliilhan.com.tr/</loc>
     <lastmod>2025-03-24</lastmod>
     <changefreq>monthly</changefreq>
