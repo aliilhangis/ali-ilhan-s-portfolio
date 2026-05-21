@@ -367,7 +367,7 @@ function SubNodeCard({
 function Connector({
   from,
   to,
-  color = "#5a5a7a",
+  color = "#a78bfa",
   flowing,
   vertical = false,
 }: {
@@ -377,7 +377,7 @@ function Connector({
   flowing: boolean;
   vertical?: boolean;
 }) {
-  const points = useMemo(() => {
+  const curve = useMemo(() => {
     const start = new THREE.Vector3(...from);
     const end = new THREE.Vector3(...to);
     let c1: THREE.Vector3;
@@ -386,42 +386,57 @@ function Connector({
       c1 = new THREE.Vector3(start.x, start.y - 0.6, start.z);
       c2 = new THREE.Vector3(end.x, end.y + 0.6, end.z);
     } else {
-      const dx = (end.x - start.x) * 0.45;
+      const dx = (end.x - start.x) * 0.5;
       c1 = new THREE.Vector3(start.x + dx, start.y, start.z);
       c2 = new THREE.Vector3(end.x - dx, end.y, end.z);
     }
-    const curve = new THREE.CubicBezierCurve3(start, c1, c2, end);
-    return curve.getPoints(60);
+    return new THREE.CubicBezierCurve3(start, c1, c2, end);
   }, [from, to, vertical]);
 
-  const lineGeom = useMemo(() => new THREE.BufferGeometry().setFromPoints(points), [points]);
+  const points = useMemo(() => curve.getPoints(60), [curve]);
+  const tubeGeom = useMemo(() => new THREE.TubeGeometry(curve, 64, 0.045, 12, false), [curve]);
+  const tubeGlowGeom = useMemo(() => new THREE.TubeGeometry(curve, 64, 0.11, 12, false), [curve]);
+
   const particleRef = useRef<THREE.Mesh>(null);
+  const particleGlowRef = useRef<THREE.Mesh>(null);
   const t = useRef(Math.random());
 
   useFrame((_, delta) => {
-    t.current = (t.current + delta * (flowing ? 1.2 : 0.3)) % 1;
-    if (particleRef.current) {
+    t.current = (t.current + delta * (flowing ? 1.4 : 0.45)) % 1;
+    if (particleRef.current && particleGlowRef.current) {
       const idx = Math.min(points.length - 1, Math.floor(t.current * (points.length - 1)));
       const p = points[idx];
       particleRef.current.position.set(p.x, p.y, p.z);
+      particleGlowRef.current.position.set(p.x, p.y, p.z);
       const mat = particleRef.current.material as THREE.MeshStandardMaterial;
-      mat.emissiveIntensity = flowing ? 3 : 1.2;
+      mat.emissiveIntensity = flowing ? 3.5 : 1.8;
     }
   });
 
   return (
     <group>
-      <primitive
-        object={
-          new THREE.Line(
-            lineGeom,
-            new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.55 })
-          )
-        }
-      />
+      {/* soft outer glow */}
+      <mesh geometry={tubeGlowGeom}>
+        <meshBasicMaterial color={color} transparent opacity={0.18} depthWrite={false} />
+      </mesh>
+      {/* solid pipe */}
+      <mesh geometry={tubeGeom}>
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={flowing ? 1.4 : 0.8}
+          metalness={0.3}
+          roughness={0.4}
+        />
+      </mesh>
+      {/* traveling particle glow */}
+      <mesh ref={particleGlowRef}>
+        <sphereGeometry args={[0.22, 16, 16]} />
+        <meshBasicMaterial color={color} transparent opacity={0.35} depthWrite={false} />
+      </mesh>
       <mesh ref={particleRef}>
-        <sphereGeometry args={[0.08, 12, 12]} />
-        <meshStandardMaterial color="#ffffff" emissive={"#ffffff"} emissiveIntensity={1.5} />
+        <sphereGeometry args={[0.1, 16, 16]} />
+        <meshStandardMaterial color="#ffffff" emissive={"#ffffff"} emissiveIntensity={2} />
       </mesh>
     </group>
   );
