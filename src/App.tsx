@@ -11,6 +11,7 @@ import BlogPost from "./pages/BlogPost";
 import AutomationAiChatbot from "./pages/AutomationAiChatbot";
 import AutomationSocialMediaScraper from "./pages/AutomationSocialMediaScraper";
 import AutomationWebsiteChecker from "./pages/AutomationWebsiteChecker";
+import AutomationLeadEnrichment from "./pages/AutomationLeadEnrichment";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/automations/ai-chatbot" element={<AutomationAiChatbot />} />
             <Route path="/automations/social-media-scraper" element={<AutomationSocialMediaScraper />} />
             <Route path="/automations/website-checker" element={<AutomationWebsiteChecker />} />
+            <Route path="/automations/lead-enrichment" element={<AutomationLeadEnrichment />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
