@@ -22,7 +22,14 @@ const automations = [
     active: true,
   },
   { slug: "soon-2", title: "Yakında", description: "", tags: [], active: false },
-  { slug: "soon-3", title: "Yakında", description: "", tags: [], active: false },
+  {
+    slug: "website-checker",
+    title: "Website Uptime Checker",
+    description:
+      "Her 12 saatte otomatik çalışır, siteler çökerse anında bildirim gönderir.",
+    tags: ["n8n", "Schedule", "HTTP", "IF Logic"],
+    active: true,
+  },
   { slug: "soon-4", title: "Yakında", description: "", tags: [], active: false },
   { slug: "soon-5", title: "Yakında", description: "", tags: [], active: false },
 ];
