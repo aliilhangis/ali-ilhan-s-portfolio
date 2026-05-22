@@ -13,7 +13,14 @@ const automations = [
     tags: ["n8n", "Claude API", "Webhook"],
     active: true,
   },
-  { slug: "soon-1", title: "Yakında", description: "", tags: [], active: false },
+  {
+    slug: "social-media-scraper",
+    title: "Hesap Bazlı Sosyal Medya Çekim Aracı",
+    description:
+      "Instagram, TikTok, Twitter ve Google'dan hedef hesabın içeriklerini çekip Google Sheets'e yazan paralel otomasyon.",
+    tags: ["n8n", "RapidAPI", "Google Sheets", "Paralel"],
+    active: true,
+  },
   { slug: "soon-2", title: "Yakında", description: "", tags: [], active: false },
   { slug: "soon-3", title: "Yakında", description: "", tags: [], active: false },
   { slug: "soon-4", title: "Yakında", description: "", tags: [], active: false },
