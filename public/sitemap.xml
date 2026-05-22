@@ -31,6 +31,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aliilhan.com.tr/automations/social-media-scraper</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aliilhan.com.tr/automations/website-checker</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://app.aliilhan.com.tr/</loc>
     <lastmod>2025-03-24</lastmod>
     <changefreq>monthly</changefreq>
