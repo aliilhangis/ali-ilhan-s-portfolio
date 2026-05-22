@@ -30,7 +30,14 @@ const automations = [
     tags: ["n8n", "Schedule", "HTTP", "IF Logic"],
     active: true,
   },
-  { slug: "soon-4", title: "Yakında", description: "", tags: [], active: false },
+  {
+    slug: "lead-enrichment",
+    title: "Lead Enrichment — Firecrawl + Claude",
+    description:
+      "Şirket domain'ini gir, Claude 19 farklı iş sinyalini otomatik çıkarsın.",
+    tags: ["n8n", "Firecrawl", "Claude API", "B2B"],
+    active: true,
+  },
   { slug: "soon-5", title: "Yakında", description: "", tags: [], active: false },
 ];
 
