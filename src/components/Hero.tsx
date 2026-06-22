@@ -9,7 +9,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-4">
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden px-4 pt-28 md:pt-32 pb-16">
       {/* Animated background with n8n vibe */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-accent/10" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(234,88,12,0.15),transparent_60%)]" />
