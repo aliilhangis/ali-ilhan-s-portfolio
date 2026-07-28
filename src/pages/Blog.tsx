@@ -7,6 +7,14 @@ import { Helmet } from "react-helmet-async";
 
 const blogPosts = [
   {
+    slug: "trendyol-n8n-otomasyon",
+    title: "Trendyol n8n'i Nasıl Kullanıyor? 700+ Workflow ile Otomasyon Ölçeklendirme",
+    description: "Trendyol'un n8n ile bir yılda 1000+ kullanıcıya ve 700+ aktif workflow'a nasıl ulaştığını, governance yaklaşımını ve KOBİ'ler için çıkarımları anlatan vaka analizi.",
+    date: "2026-07-28",
+    readTime: "6 dakika",
+    tags: ["n8n", "Trendyol", "Vaka Analizi", "Governance"],
+  },
+  {
     slug: "n8n-vs-make-maliyet-karsilastirma",
     title: "n8n vs Make: Düşük Bütçeli Girişimler İçin Maliyet Karşılaştırma Tablosu",
     description: "n8n ve Make (Integromat) detaylı maliyet karşılaştırması. Startup'lar ve küçük işletmeler için hangisi daha uygun? 2025 güncel fiyatlar.",
