@@ -65,6 +65,52 @@ const ROUTES = [
       },
       {
         "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Trendyol n8n'i neden seçti?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Uzun yazılım geliştirme döngülerini atlamak, fikirleri hızlı deneyip prototiplemek ve iş ekiplerinin de otomasyon üretmesini sağlamak için n8n'i tercih etti.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Trendyol n8n ile ne kadar büyüdü?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Trendyol, n8n'i devreye aldıktan bir yıldan kısa süre içinde 1000'den fazla iç kullanıcıya ve 700'den fazla aktif workflow'a ulaştı.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Trendyol yüzlerce otomasyonu nasıl güvende tutuyor?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "n8n'i yine n8n ile denetleyen bir governance/DLP sistemi kurdular. Tüm workflow'ları düzenli tarayıp hassas veri, açık kimlik bilgisi ve riskli entegrasyonları otomatik tespit ediyorlar.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "n8n nedir?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "n8n, düğüm tabanlı görsel bir workflow otomasyon platformudur. API'ler, veritabanları ve yapay zeka modellerini birbirine bağlayarak iş süreçlerini kod yazmadan veya kısıtlı kod ile otomatikleştirmeyi sağlar; hem bulut hem self-hosted çalışabilir.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "KOBİ'ler Trendyol'un yaklaşımından ne öğrenebilir?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Ölçek değil, yaklaşım mesele. Küçük ekipler de aynı governance mantığını kurabilir: workflow envanteri tutmak, hassas verileri taramak ve otomasyonları otomasyonla denetlemek KOBİ'ler için de uygulanabilir.",
+            },
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE },
@@ -272,7 +318,7 @@ function esc(str) {
     .replace(/>/g, "&gt;");
 }
 
-function buildHead(route) {
+function buildHead(route, { includeJsonLd = true } = {}) {
   const {
     title,
     description,
@@ -297,15 +343,17 @@ function buildHead(route) {
   tags.push(`<meta name="twitter:title" content="${esc(title)}" />`);
   tags.push(`<meta name="twitter:description" content="${esc(description)}" />`);
   if (ogImage) tags.push(`<meta name="twitter:image" content="${esc(ogImage)}" />`);
-  for (const obj of jsonLd) {
-    // JSON.stringify escapes </script correctly enough — but be safe.
-    const json = JSON.stringify(obj).replace(/</g, "\\u003c");
-    tags.push(`<script type="application/ld+json">${json}</script>`);
+  if (includeJsonLd) {
+    for (const obj of jsonLd) {
+      // JSON.stringify escapes </script correctly enough — but be safe.
+      const json = JSON.stringify(obj).replace(/</g, "\\u003c");
+      tags.push(`<script type="application/ld+json">${json}</script>`);
+    }
   }
   return tags.join("\n    ");
 }
 
-function rewriteHtml(baseHtml, route) {
+function rewriteHtml(baseHtml, route, options = {}) {
   let html = baseHtml;
 
   // Remove existing <title>, description, keywords, canonical, og:*, twitter:*
@@ -321,7 +369,7 @@ function rewriteHtml(baseHtml, route) {
   );
   html = html.replace(/\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
 
-  const injected = `\n    ${buildHead(route)}\n  </head>`;
+  const injected = `\n    ${buildHead(route, options)}\n  </head>`;
   html = html.replace(/<\/head>/i, injected);
   return html;
 }
@@ -338,7 +386,8 @@ async function main() {
   try {
     browser = await launchBrowser();
     for (const route of ROUTES) {
-      const html = await renderRoute(browser, route);
+      const renderedHtml = await renderRoute(browser, route);
+      const html = rewriteHtml(renderedHtml, route, { includeJsonLd: false });
       const out = outputPathFor(route.path);
       await mkdir(dirname(out), { recursive: true });
       await writeFile(out, html, "utf8");
