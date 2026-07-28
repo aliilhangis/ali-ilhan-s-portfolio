@@ -27,8 +27,9 @@ const Contact = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch("https://rcxb034w.rpcld.net/webhook/musterigeldi", {
+      await fetch("https://rcxb034w.rpcld.net/webhook/musterigeldi", {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...parsed.data,
@@ -36,7 +37,6 @@ const Contact = () => {
           timestamp: new Date().toISOString(),
         }),
       });
-      if (!res.ok) throw new Error("Network error");
       toast.success("Talebiniz alındı! En kısa sürede dönüş yapacağım.");
       setFormData({ ad: "", soyad: "", email: "", sirket: "" });
     } catch (err) {
