@@ -1,21 +1,23 @@
 #!/usr/bin/env node
-// Post-build static prerender: for each route below, we clone dist/index.html
-// and rewrite <head> to inject route-specific <title>, meta description,
-// canonical, og:*, twitter:*, and JSON-LD. No headless browser required — this
-// avoids the missing-libnspr4 issue on Vercel's build image while still giving
-// Google / ChatGPT / Perplexity / LinkedIn crawlers real per-route metadata
-// in the raw HTML they fetch.
-//
-// The React app still hydrates normally on top and Helmet keeps <head>
-// correct during client navigation.
+// Build-time prerender for the SPA routes that need crawler-visible HTML.
+// The script serves dist/, opens each route with Puppeteer, waits for React +
+// Helmet to render, then writes the hydrated HTML to dist/<route>/index.html.
+// It uses @sparticuz/chromium + puppeteer-core so Vercel's build environment
+// does not depend on Puppeteer's bundled Chromium/system libraries.
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { createServer } from "node:http";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import chromium from "@sparticuz/chromium";
+import puppeteer from "puppeteer-core";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = resolve(__dirname, "..", "dist");
 const SITE = "https://www.aliilhan.com.tr";
+const HOST = "127.0.0.1";
+const PORT = Number(process.env.PRERENDER_PORT || 4177);
 
 // ---- Route metadata registry ------------------------------------------------
 // Keep in sync with each page's <Helmet> block.
@@ -149,7 +151,118 @@ const ROUTES = [
   },
 ];
 
-// ---- Head rewriting --------------------------------------------------------
+// ---- Static server ---------------------------------------------------------
+
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
+function safeDistPath(urlPath) {
+  const decoded = decodeURIComponent(urlPath.split("?")[0] || "/");
+  const normalized = decoded === "/" ? "/index.html" : decoded;
+  const requested = resolve(DIST, `.${normalized}`);
+  return requested.startsWith(DIST) ? requested : join(DIST, "index.html");
+}
+
+async function existingFile(pathname) {
+  try {
+    const info = await stat(pathname);
+    if (info.isFile()) return pathname;
+    if (info.isDirectory()) {
+      const nestedIndex = join(pathname, "index.html");
+      const nestedInfo = await stat(nestedIndex);
+      return nestedInfo.isFile() ? nestedIndex : null;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function createDistServer() {
+  const server = createServer(async (req, res) => {
+    const requested = safeDistPath(req.url || "/");
+    const asset = await existingFile(requested);
+    const file = asset || join(DIST, "index.html");
+    const contentType = MIME_TYPES[extname(file)] || "application/octet-stream";
+
+    res.writeHead(200, { "content-type": contentType });
+    createReadStream(file).pipe(res);
+  });
+
+  return new Promise((resolveServer, rejectServer) => {
+    server.once("error", rejectServer);
+    server.listen(PORT, HOST, () => {
+      console.log(`[prerender] serving dist at http://${HOST}:${PORT}`);
+      resolveServer(server);
+    });
+  });
+}
+
+// ---- Browser prerender -----------------------------------------------------
+
+async function launchBrowser() {
+  const executablePath = await chromium.executablePath();
+  console.log(`[prerender] launching Chromium: ${executablePath}`);
+
+  return puppeteer.launch({
+    args: [
+      ...chromium.args,
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+    ],
+    defaultViewport: { width: 1280, height: 1800 },
+    executablePath,
+    headless: chromium.headless,
+  });
+}
+
+async function waitForRenderedHead(page, route) {
+  await page.waitForFunction(
+    (expectedCanonical) => {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      const title = document.querySelector("title");
+      return Boolean(
+        title?.textContent?.trim() && canonical?.getAttribute("href") === expectedCanonical,
+      );
+    },
+    { timeout: 20000 },
+    route.canonical,
+  );
+}
+
+async function renderRoute(browser, route) {
+  const page = await browser.newPage();
+  page.on("console", (message) => {
+    const type = message.type();
+    if (type === "error" || type === "warning") {
+      console.log(`[prerender:${route.path}] ${type}: ${message.text()}`);
+    }
+  });
+
+  const url = `http://${HOST}:${PORT}${route.path}`;
+  console.log(`[prerender] rendering ${route.path}`);
+  await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
+  await waitForRenderedHead(page, route);
+  const html = await page.content();
+  await page.close();
+  return html;
+}
+
+// ---- Fallback head rewriting ----------------------------------------------
 
 function esc(str) {
   return String(str)
@@ -219,14 +332,35 @@ function outputPathFor(path) {
 }
 
 async function main() {
-  const base = await readFile(join(DIST, "index.html"), "utf8");
-  for (const route of ROUTES) {
-    const html = rewriteHtml(base, route);
-    const out = outputPathFor(route.path);
-    await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, html, "utf8");
-    console.log(`[prerender] wrote ${out}`);
+  const server = await createDistServer();
+  let browser;
+
+  try {
+    browser = await launchBrowser();
+    for (const route of ROUTES) {
+      const html = await renderRoute(browser, route);
+      const out = outputPathFor(route.path);
+      await mkdir(dirname(out), { recursive: true });
+      await writeFile(out, html, "utf8");
+      console.log(`[prerender] wrote ${out}`);
+    }
+  } catch (err) {
+    console.error("[prerender] browser render failed:", err);
+    console.log("[prerender] falling back to static head injection so deploy can continue");
+
+    const base = await readFile(join(DIST, "index.html"), "utf8");
+    for (const route of ROUTES) {
+      const html = rewriteHtml(base, route);
+      const out = outputPathFor(route.path);
+      await mkdir(dirname(out), { recursive: true });
+      await writeFile(out, html, "utf8");
+      console.log(`[prerender] wrote ${out}`);
+    }
+  } finally {
+    if (browser) await browser.close();
+    await new Promise((resolveClose) => server.close(resolveClose));
   }
+
   console.log(`[prerender] done — ${ROUTES.length} route(s) prerendered`);
 }
 
