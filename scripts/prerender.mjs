@@ -1,21 +1,23 @@
 #!/usr/bin/env node
-// Post-build static prerender: for each route below, we clone dist/index.html
-// and rewrite <head> to inject route-specific <title>, meta description,
-// canonical, og:*, twitter:*, and JSON-LD. No headless browser required — this
-// avoids the missing-libnspr4 issue on Vercel's build image while still giving
-// Google / ChatGPT / Perplexity / LinkedIn crawlers real per-route metadata
-// in the raw HTML they fetch.
-//
-// The React app still hydrates normally on top and Helmet keeps <head>
-// correct during client navigation.
+// Build-time prerender for the SPA routes that need crawler-visible HTML.
+// The script serves dist/, opens each route with Puppeteer, waits for React +
+// Helmet to render, then writes the hydrated HTML to dist/<route>/index.html.
+// It uses @sparticuz/chromium + puppeteer-core so Vercel's build environment
+// does not depend on Puppeteer's bundled Chromium/system libraries.
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { createServer } from "node:http";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import chromium from "@sparticuz/chromium";
+import puppeteer from "puppeteer-core";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = resolve(__dirname, "..", "dist");
 const SITE = "https://www.aliilhan.com.tr";
+const HOST = "127.0.0.1";
+const PORT = Number(process.env.PRERENDER_PORT || 4177);
 
 // ---- Route metadata registry ------------------------------------------------
 // Keep in sync with each page's <Helmet> block.
@@ -60,6 +62,52 @@ const ROUTES = [
         datePublished: "2026-07-28",
         dateModified: "2026-07-28",
         mainEntityOfPage: { "@type": "WebPage", "@id": BLOG_TRENDYOL_URL },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Trendyol n8n'i neden seçti?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Uzun yazılım geliştirme döngülerini atlamak, fikirleri hızlı deneyip prototiplemek ve iş ekiplerinin de otomasyon üretmesini sağlamak için n8n'i tercih etti.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Trendyol n8n ile ne kadar büyüdü?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Trendyol, n8n'i devreye aldıktan bir yıldan kısa süre içinde 1000'den fazla iç kullanıcıya ve 700'den fazla aktif workflow'a ulaştı.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Trendyol yüzlerce otomasyonu nasıl güvende tutuyor?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "n8n'i yine n8n ile denetleyen bir governance/DLP sistemi kurdular. Tüm workflow'ları düzenli tarayıp hassas veri, açık kimlik bilgisi ve riskli entegrasyonları otomatik tespit ediyorlar.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "n8n nedir?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "n8n, düğüm tabanlı görsel bir workflow otomasyon platformudur. API'ler, veritabanları ve yapay zeka modellerini birbirine bağlayarak iş süreçlerini kod yazmadan veya kısıtlı kod ile otomatikleştirmeyi sağlar; hem bulut hem self-hosted çalışabilir.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "KOBİ'ler Trendyol'un yaklaşımından ne öğrenebilir?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Ölçek değil, yaklaşım mesele. Küçük ekipler de aynı governance mantığını kurabilir: workflow envanteri tutmak, hassas verileri taramak ve otomasyonları otomasyonla denetlemek KOBİ'ler için de uygulanabilir.",
+            },
+          },
+        ],
       },
       {
         "@context": "https://schema.org",
@@ -149,7 +197,118 @@ const ROUTES = [
   },
 ];
 
-// ---- Head rewriting --------------------------------------------------------
+// ---- Static server ---------------------------------------------------------
+
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+};
+
+function safeDistPath(urlPath) {
+  const decoded = decodeURIComponent(urlPath.split("?")[0] || "/");
+  const normalized = decoded === "/" ? "/index.html" : decoded;
+  const requested = resolve(DIST, `.${normalized}`);
+  return requested.startsWith(DIST) ? requested : join(DIST, "index.html");
+}
+
+async function existingFile(pathname) {
+  try {
+    const info = await stat(pathname);
+    if (info.isFile()) return pathname;
+    if (info.isDirectory()) {
+      const nestedIndex = join(pathname, "index.html");
+      const nestedInfo = await stat(nestedIndex);
+      return nestedInfo.isFile() ? nestedIndex : null;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function createDistServer() {
+  const server = createServer(async (req, res) => {
+    const requested = safeDistPath(req.url || "/");
+    const asset = await existingFile(requested);
+    const file = asset || join(DIST, "index.html");
+    const contentType = MIME_TYPES[extname(file)] || "application/octet-stream";
+
+    res.writeHead(200, { "content-type": contentType });
+    createReadStream(file).pipe(res);
+  });
+
+  return new Promise((resolveServer, rejectServer) => {
+    server.once("error", rejectServer);
+    server.listen(PORT, HOST, () => {
+      console.log(`[prerender] serving dist at http://${HOST}:${PORT}`);
+      resolveServer(server);
+    });
+  });
+}
+
+// ---- Browser prerender -----------------------------------------------------
+
+async function launchBrowser() {
+  const executablePath = await chromium.executablePath();
+  console.log(`[prerender] launching Chromium: ${executablePath}`);
+
+  return puppeteer.launch({
+    args: [
+      ...chromium.args,
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+    ],
+    defaultViewport: { width: 1280, height: 1800 },
+    executablePath,
+    headless: chromium.headless,
+  });
+}
+
+async function waitForRenderedHead(page, route) {
+  await page.waitForFunction(
+    (expectedCanonical) => {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      const title = document.querySelector("title");
+      return Boolean(
+        title?.textContent?.trim() && canonical?.getAttribute("href") === expectedCanonical,
+      );
+    },
+    { timeout: 20000 },
+    route.canonical,
+  );
+}
+
+async function renderRoute(browser, route) {
+  const page = await browser.newPage();
+  page.on("console", (message) => {
+    const type = message.type();
+    if (type === "error" || type === "warning") {
+      console.log(`[prerender:${route.path}] ${type}: ${message.text()}`);
+    }
+  });
+
+  const url = `http://${HOST}:${PORT}${route.path}`;
+  console.log(`[prerender] rendering ${route.path}`);
+  await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
+  await waitForRenderedHead(page, route);
+  const html = await page.content();
+  await page.close();
+  return html;
+}
+
+// ---- Fallback head rewriting ----------------------------------------------
 
 function esc(str) {
   return String(str)
@@ -159,7 +318,7 @@ function esc(str) {
     .replace(/>/g, "&gt;");
 }
 
-function buildHead(route) {
+function buildHead(route, { includeJsonLd = true } = {}) {
   const {
     title,
     description,
@@ -184,15 +343,17 @@ function buildHead(route) {
   tags.push(`<meta name="twitter:title" content="${esc(title)}" />`);
   tags.push(`<meta name="twitter:description" content="${esc(description)}" />`);
   if (ogImage) tags.push(`<meta name="twitter:image" content="${esc(ogImage)}" />`);
-  for (const obj of jsonLd) {
-    // JSON.stringify escapes </script correctly enough — but be safe.
-    const json = JSON.stringify(obj).replace(/</g, "\\u003c");
-    tags.push(`<script type="application/ld+json">${json}</script>`);
+  if (includeJsonLd) {
+    for (const obj of jsonLd) {
+      // JSON.stringify escapes </script correctly enough — but be safe.
+      const json = JSON.stringify(obj).replace(/</g, "\\u003c");
+      tags.push(`<script type="application/ld+json">${json}</script>`);
+    }
   }
   return tags.join("\n    ");
 }
 
-function rewriteHtml(baseHtml, route) {
+function rewriteHtml(baseHtml, route, options = {}) {
   let html = baseHtml;
 
   // Remove existing <title>, description, keywords, canonical, og:*, twitter:*
@@ -208,7 +369,7 @@ function rewriteHtml(baseHtml, route) {
   );
   html = html.replace(/\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
 
-  const injected = `\n    ${buildHead(route)}\n  </head>`;
+  const injected = `\n    ${buildHead(route, options)}\n  </head>`;
   html = html.replace(/<\/head>/i, injected);
   return html;
 }
@@ -219,14 +380,36 @@ function outputPathFor(path) {
 }
 
 async function main() {
-  const base = await readFile(join(DIST, "index.html"), "utf8");
-  for (const route of ROUTES) {
-    const html = rewriteHtml(base, route);
-    const out = outputPathFor(route.path);
-    await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, html, "utf8");
-    console.log(`[prerender] wrote ${out}`);
+  const server = await createDistServer();
+  let browser;
+
+  try {
+    browser = await launchBrowser();
+    for (const route of ROUTES) {
+      const renderedHtml = await renderRoute(browser, route);
+      const html = rewriteHtml(renderedHtml, route, { includeJsonLd: false });
+      const out = outputPathFor(route.path);
+      await mkdir(dirname(out), { recursive: true });
+      await writeFile(out, html, "utf8");
+      console.log(`[prerender] wrote ${out}`);
+    }
+  } catch (err) {
+    console.error("[prerender] browser render failed:", err);
+    console.log("[prerender] falling back to static head injection so deploy can continue");
+
+    const base = await readFile(join(DIST, "index.html"), "utf8");
+    for (const route of ROUTES) {
+      const html = rewriteHtml(base, route);
+      const out = outputPathFor(route.path);
+      await mkdir(dirname(out), { recursive: true });
+      await writeFile(out, html, "utf8");
+      console.log(`[prerender] wrote ${out}`);
+    }
+  } finally {
+    if (browser) await browser.close();
+    await new Promise((resolveClose) => server.close(resolveClose));
   }
+
   console.log(`[prerender] done — ${ROUTES.length} route(s) prerendered`);
 }
 
