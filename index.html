@@ -268,7 +268,11 @@
           var panel = document.getElementById('page-agent-runtime_agent-panel');
           var hintEl = document.getElementById('pa-hint');
           if (!hintEl) return;
-          var open = !!panel && panel.offsetParent !== null && getComputedStyle(panel).visibility !== 'hidden';
+          var open = false;
+          if (panel) {
+            var cs = getComputedStyle(panel);
+            open = cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+          }
           hintEl.style.display = open ? 'none' : '';
         }
         new MutationObserver(syncHint).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
