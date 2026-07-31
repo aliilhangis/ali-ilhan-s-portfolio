@@ -272,6 +272,14 @@
           });
           hint.appendChild(b);
         });
+        var launcher = document.createElement('button');
+        launcher.id = 'pa-launcher';
+        launcher.type = 'button';
+        launcher.innerHTML = '<span>🤖</span><span>Sizin yerinize</span>';
+        launcher.addEventListener('click', function () {
+          try { window.pageAgent.panel.show(); } catch (e) {}
+        });
+        hint.appendChild(launcher);
         document.body.appendChild(hint);
       };
       if (window.PageAgent) window.__initPageAgent();
