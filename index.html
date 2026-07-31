@@ -100,7 +100,9 @@
         right: auto !important;
         bottom: 24px !important;
         top: auto !important;
-        transform: none !important;
+        /* Panel bir "çapa" elemanı; alt bölümler (input) çapanın altına taşıyor.
+           Bu yüzden panelin tamamını yukarı kaydırıyoruz ki input alanı ekranda kalsın. */
+        transform: translateY(-96px) !important;
         width: 360px !important;
         max-width: calc(100vw - 48px) !important;
         max-height: none !important;
@@ -153,7 +155,8 @@
         #page-agent-runtime_agent-panel {
           left: 12px !important;
           right: 12px !important;
-          bottom: 88px !important;
+          bottom: 16px !important;
+          transform: translateY(-104px) !important;
           width: auto !important;
           max-width: none !important;
           max-height: none !important;
