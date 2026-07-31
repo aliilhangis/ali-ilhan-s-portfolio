@@ -87,6 +87,25 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- Page Agent (Alibaba) - sayfayı AI ile kullanılabilir hale getirir -->
-    <script src="https://cdn.jsdelivr.net/npm/page-agent@1.10.0/dist/iife/page-agent.demo.js" crossorigin="true"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/page-agent@1.10.0/dist/iife/page-agent.demo.js?autoInit=false"
+      crossorigin="true"
+      onload="window.__initPageAgent && window.__initPageAgent()"
+    ></script>
+    <script>
+      window.__initPageAgent = function () {
+        if (!window.PageAgent) return;
+        try {
+          window.pageAgent = new window.PageAgent({ language: 'tr-TR' });
+        } catch (e) {
+          try {
+            window.pageAgent = new window.PageAgent({ language: 'en-US' });
+          } catch (err) {
+            console.warn('PageAgent init failed', err);
+          }
+        }
+      };
+      if (window.PageAgent) window.__initPageAgent();
+    </script>
   </body>
 </html>
