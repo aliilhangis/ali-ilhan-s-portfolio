@@ -263,6 +263,17 @@
         new MutationObserver(localize).observe(document.body, { childList: true, subtree: true, characterData: true });
         localize();
 
+        // Panel açıkken öneri çiplerini/başlatıcıyı gizle (üst üste binmesin)
+        function syncHint() {
+          var panel = document.getElementById('page-agent-runtime_agent-panel');
+          var hintEl = document.getElementById('pa-hint');
+          if (!hintEl) return;
+          var open = !!panel && panel.offsetParent !== null && getComputedStyle(panel).visibility !== 'hidden';
+          hintEl.style.display = open ? 'none' : '';
+        }
+        new MutationObserver(syncHint).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        setInterval(syncHint, 800);
+
         // Yönlendirici öneri çipleri
         var SUGGESTIONS = [
           ['İletişim formunu doldur', 'İletişim bölümüne kaydır ve iletişim formunu kullanıcı adına doldur: ad, soyad, e-posta ve şirket bilgilerini kullanıcıdan Türkçe sorarak al, alanlara yaz ve gönder'],
