@@ -163,6 +163,7 @@
           console.warn('PageAgent init failed', err);
           return;
         }
+        try { window.pageAgent.panel.show(); } catch (e) {}
 
         // Arayüz metinlerini Türkçeleştir
         var DICT = {
