@@ -93,12 +93,27 @@
       onload="window.__initPageAgent && window.__initPageAgent()"
     ></script>
     <style>
-      /* Page Agent panelini sayfanın ortasından sol alta al */
+      /* Page Agent panelini ekrana sığacak şekilde sol alta sabitle */
       #page-agent-runtime_agent-panel {
+        position: fixed !important;
         left: 24px !important;
         right: auto !important;
         bottom: 24px !important;
+        top: auto !important;
         transform: none !important;
+        max-width: calc(100vw - 48px) !important;
+        max-height: calc(100vh - 48px) !important;
+        width: 360px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        border-radius: 16px !important;
+        box-shadow: 0 20px 50px -12px rgba(0,0,0,0.5) !important;
+      }
+      #page-agent-runtime_agent-panel > * {
+        max-height: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
       }
       #pa-hint {
         position: fixed;
@@ -106,35 +121,57 @@
         bottom: 80px;
         z-index: 2147483640;
         max-width: 360px;
+        width: calc(100vw - 48px);
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         font-family: Inter, system-ui, sans-serif;
+        pointer-events: none;
       }
+      #pa-hint > * { pointer-events: auto; }
       #pa-hint .pa-title {
         width: 100%;
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 600;
         color: hsl(35 92% 60%);
         letter-spacing: 0.02em;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
       }
       #pa-hint button {
         cursor: pointer;
-        border: 1px solid hsl(35 92% 55% / 0.4);
-        background: hsl(222 30% 12% / 0.92);
+        border: 1px solid hsl(35 92% 55% / 0.55);
+        background: hsl(222 30% 12% / 0.95);
         color: #fff;
         border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 12px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
         transition: all 0.2s ease;
         backdrop-filter: blur(6px);
       }
       #pa-hint button:hover {
         background: hsl(35 92% 55%);
         color: #12151c;
+        border-color: hsl(35 92% 55%);
       }
       @media (max-width: 640px) {
-        #pa-hint { display: none; }
+        #page-agent-runtime_agent-panel {
+          left: 12px !important;
+          right: 12px !important;
+          bottom: 12px !important;
+          width: auto !important;
+          max-width: none !important;
+          max-height: calc(100vh - 24px) !important;
+          border-radius: 12px !important;
+        }
+        #pa-hint {
+          left: 12px;
+          right: 12px;
+          bottom: 70px;
+          max-width: none;
+        }
+        #pa-hint .pa-title { display: none; }
+        #pa-hint button { flex: 1 1 auto; justify-content: center; }
       }
     </style>
     <script>
