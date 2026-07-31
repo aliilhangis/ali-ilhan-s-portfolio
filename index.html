@@ -243,7 +243,7 @@
           b.type = 'button';
           b.textContent = s[0];
           b.addEventListener('click', function () {
-            hint.style.display = 'none';
+            try { window.pageAgent.panel.show(); } catch (e) {}
             window.pageAgent.execute(s[1]);
           });
           hint.appendChild(b);
