@@ -177,6 +177,7 @@
       #pa-launcher {
         display: none;
         align-items: center;
+        justify-content: center;
         gap: 6px;
         cursor: pointer;
         border: 1px solid hsl(35 92% 55% / 0.55);
@@ -188,9 +189,16 @@
         font-weight: 600;
         transition: all 0.2s ease;
         backdrop-filter: blur(6px);
+        max-width: calc(100vw - 24px);
+        white-space: nowrap;
+        line-height: 1.25;
       }
       @media (max-width: 640px) {
-        #pa-launcher { display: inline-flex; }
+        #pa-launcher {
+          display: inline-flex;
+          padding: 8px 12px;
+          font-size: 12px;
+        }
       }
       #pa-launcher:hover {
         background: hsl(35 92% 55%);
