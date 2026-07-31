@@ -88,8 +88,133 @@
     <script type="module" src="/src/main.tsx"></script>
     <!-- Page Agent (Alibaba) - sayfayı AI ile kullanılabilir hale getirir -->
     <script
-      src="https://cdn.jsdelivr.net/npm/page-agent@1.10.0/dist/iife/page-agent.demo.js?lang=tr-TR"
+      src="https://cdn.jsdelivr.net/npm/page-agent@1.10.0/dist/iife/page-agent.demo.js?autoInit=false"
       crossorigin="true"
+      onload="window.__initPageAgent && window.__initPageAgent()"
     ></script>
+    <style>
+      /* Page Agent panelini sayfanın ortasından sol alta al */
+      #page-agent-runtime_agent-panel {
+        left: 24px !important;
+        right: auto !important;
+        bottom: 24px !important;
+        transform: none !important;
+      }
+      #pa-hint {
+        position: fixed;
+        left: 24px;
+        bottom: 80px;
+        z-index: 2147483640;
+        max-width: 360px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      #pa-hint .pa-title {
+        width: 100%;
+        font-size: 12px;
+        font-weight: 600;
+        color: hsl(35 92% 60%);
+        letter-spacing: 0.02em;
+      }
+      #pa-hint button {
+        cursor: pointer;
+        border: 1px solid hsl(35 92% 55% / 0.4);
+        background: hsl(222 30% 12% / 0.92);
+        color: #fff;
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        transition: all 0.2s ease;
+        backdrop-filter: blur(6px);
+      }
+      #pa-hint button:hover {
+        background: hsl(35 92% 55%);
+        color: #12151c;
+      }
+      @media (max-width: 640px) {
+        #pa-hint { display: none; }
+      }
+    </style>
+    <script>
+      window.__initPageAgent = function () {
+        if (!window.PageAgent || window.pageAgent) return;
+
+        var SYSTEM_TR = [
+          'Bu site Ali İlhan\'ın kişisel n8n otomasyon uzmanı web sitesidir.',
+          'HER ZAMAN Türkçe konuş ve Türkçe yanıt ver, kullanıcı başka dilde yazsa bile Türkçe cevapla.',
+          'Kullanıcıya yol gösterici, samimi ve kısa cevaplar ver.',
+          'Ne yapmak istediği net değilse önce soru sor (örn: "Hangi otomasyonu görmek istersiniz?").',
+          'Sitede şu bölümler var: Hakkımda, Yetenekler, Örnek Otomasyonlar (/automations/...), Portföy (/portfolio), Blog (/blog) ve İletişim.',
+          'Kullanıcı bir konu belirtirse ilgili bölüme kaydır veya sayfaya git, sonra ne yaptığını Türkçe özetle.',
+          'İletişim formu doldurma, randevu alma ve blog yazısı bulma gibi işlerde kullanıcıyı adım adım yönlendir.'
+        ].join('\n');
+
+        try {
+          window.pageAgent = new window.PageAgent({
+            model: 'qwen3.5-plus',
+            baseURL: 'https://page-ag-testing-ohftxirgbn.cn-shanghai.fcapp.run',
+            apiKey: 'NA',
+            language: 'en-US',
+            instructions: { system: SYSTEM_TR }
+          });
+        } catch (err) {
+          console.warn('PageAgent init failed', err);
+          return;
+        }
+
+        // Arayüz metinlerini Türkçeleştir
+        var DICT = {
+          'Ready': 'Hazır',
+          'Running': 'Çalışıyor',
+          'Paused': 'Duraklatıldı',
+          'Done': 'Tamamlandı',
+          'Stop': 'Durdur',
+          'Pause': 'Duraklat',
+          'Continue': 'Devam et',
+          'New task': 'Yeni görev',
+          'Thinking...': 'Düşünüyor...'
+        };
+        var PLACEHOLDER = 'Ne yapmak istersiniz? Örn: "Blog yazılarını göster"';
+        function localize() {
+          var panel = document.getElementById('page-agent-runtime_agent-panel');
+          if (!panel) return;
+          var input = panel.querySelector('input[type="text"]');
+          if (input && input.placeholder !== PLACEHOLDER) input.placeholder = PLACEHOLDER;
+          var walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+          var n;
+          while ((n = walker.nextNode())) {
+            var t = n.nodeValue.trim();
+            if (DICT[t]) n.nodeValue = n.nodeValue.replace(t, DICT[t]);
+          }
+        }
+        new MutationObserver(localize).observe(document.body, { childList: true, subtree: true, characterData: true });
+        localize();
+
+        // Yönlendirici öneri çipleri
+        var SUGGESTIONS = [
+          ['Hangi otomasyonları yapıyorsun?', 'Örnek Otomasyonlar bölümüne kaydır ve otomasyonları Türkçe özetle'],
+          ['Bana uygun çözüm hangisi?', 'Kullanıcıya işini ve ihtiyacını Türkçe sor, sonra uygun otomasyon sayfasını aç'],
+          ['Blog yazılarını göster', 'Blog sayfasına git ve yazıları Türkçe özetle'],
+          ['İletişime geçmek istiyorum', 'İletişim bölümüne kaydır ve formu doldurmasında Türkçe yardımcı ol']
+        ];
+        var hint = document.createElement('div');
+        hint.id = 'pa-hint';
+        hint.innerHTML = '<div class="pa-title">✨ Yapay zeka asistanı — size yardımcı olabilirim</div>';
+        SUGGESTIONS.forEach(function (s) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = s[0];
+          b.addEventListener('click', function () {
+            hint.style.display = 'none';
+            window.pageAgent.execute(s[1]);
+          });
+          hint.appendChild(b);
+        });
+        document.body.appendChild(hint);
+      };
+      if (window.PageAgent) window.__initPageAgent();
+    </script>
   </body>
 </html>
