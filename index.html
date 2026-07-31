@@ -177,7 +177,7 @@
           'New task': 'Yeni görev',
           'Thinking...': 'Düşünüyor...'
         };
-        var PLACEHOLDER = 'Ne yapmak istersiniz? Örn: "Blog yazılarını göster"';
+        var PLACEHOLDER = 'Sizin yerinize yapayım: "İletişim formunu doldur"';
         function localize() {
           var panel = document.getElementById('page-agent-runtime_agent-panel');
           if (!panel) return;
@@ -195,14 +195,12 @@
 
         // Yönlendirici öneri çipleri
         var SUGGESTIONS = [
-          ['Hangi otomasyonları yapıyorsun?', 'Örnek Otomasyonlar bölümüne kaydır ve otomasyonları Türkçe özetle'],
-          ['Bana uygun çözüm hangisi?', 'Kullanıcıya işini ve ihtiyacını Türkçe sor, sonra uygun otomasyon sayfasını aç'],
-          ['Blog yazılarını göster', 'Blog sayfasına git ve yazıları Türkçe özetle'],
-          ['İletişime geçmek istiyorum', 'İletişim bölümüne kaydır ve formu doldurmasında Türkçe yardımcı ol']
+          ['İletişim formunu doldur', 'İletişim bölümüne kaydır ve iletişim formunu kullanıcı adına doldur: ad, soyad, e-posta ve şirket bilgilerini kullanıcıdan Türkçe sorarak al, alanlara yaz ve gönder'],
+          ['Blog yazılarını oku', 'Blog sayfasına git, yazıları aç ve içeriği kullanıcı adına Türkçe olarak oku/özetle']
         ];
         var hint = document.createElement('div');
         hint.id = 'pa-hint';
-        hint.innerHTML = '<div class="pa-title">✨ Yapay zeka asistanı — size yardımcı olabilirim</div>';
+        hint.innerHTML = '<div class="pa-title">Siteyi sizin yerinize kullanayım</div>';
         SUGGESTIONS.forEach(function (s) {
           var b = document.createElement('button');
           b.type = 'button';
