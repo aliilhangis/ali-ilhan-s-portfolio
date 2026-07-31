@@ -100,18 +100,18 @@
         right: auto !important;
         bottom: 24px !important;
         top: auto !important;
-        transform: none !important;
+        /* Panel bir "çapa" elemanı; alt bölümler (input) çapanın altına taşıyor.
+           Bu yüzden panelin tamamını yukarı kaydırıyoruz ki input alanı ekranda kalsın. */
+        transform: translateY(-96px) !important;
         width: 360px !important;
         max-width: calc(100vw - 48px) !important;
-        max-height: calc(100vh - 48px) !important;
-        overflow: hidden !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
         border-radius: 16px !important;
         box-shadow: 0 20px 50px -12px rgba(0,0,0,0.5) !important;
       }
-      #page-agent-runtime_agent-panel > * {
-        max-height: 100% !important;
-        min-height: 0 !important;
-      }
+
       #pa-hint {
         position: fixed;
         left: 24px;
@@ -155,10 +155,11 @@
         #page-agent-runtime_agent-panel {
           left: 12px !important;
           right: 12px !important;
-          bottom: 12px !important;
+          bottom: 16px !important;
+          transform: translateY(-104px) !important;
           width: auto !important;
           max-width: none !important;
-          max-height: calc(100vh - 24px) !important;
+          max-height: none !important;
           border-radius: 12px !important;
         }
         #pa-hint {
@@ -261,6 +262,21 @@
         }
         new MutationObserver(localize).observe(document.body, { childList: true, subtree: true, characterData: true });
         localize();
+
+        // Panel açıkken öneri çiplerini/başlatıcıyı gizle (üst üste binmesin)
+        function syncHint() {
+          var panel = document.getElementById('page-agent-runtime_agent-panel');
+          var hintEl = document.getElementById('pa-hint');
+          if (!hintEl) return;
+          var open = false;
+          if (panel) {
+            var cs = getComputedStyle(panel);
+            open = cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+          }
+          hintEl.style.display = open ? 'none' : '';
+        }
+        new MutationObserver(syncHint).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+        setInterval(syncHint, 800);
 
         // Yönlendirici öneri çipleri
         var SUGGESTIONS = [
