@@ -200,7 +200,7 @@
           console.warn('PageAgent init failed', err);
           return;
         }
-        try { window.pageAgent.panel.show(); } catch (e) {}
+        // Paneli otomatik açma; kullanıcı çipe tıklayınca açılacak
 
         // Arayüz metinlerini Türkçeleştir
         var DICT = {
