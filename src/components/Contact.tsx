@@ -27,7 +27,7 @@ const Contact = () => {
     }
     setLoading(true);
     try {
-      await fetch("https://rcxb034w.rpcld.net/webhook/musterigeldi", {
+      await fetch("https://rcxb034w.rpcld.net/webhook-test/musterigeldi", {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/json" },
