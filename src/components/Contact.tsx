@@ -27,15 +27,16 @@ const Contact = () => {
     }
     setLoading(true);
     try {
+      const payload = new URLSearchParams({
+        ...parsed.data,
+        source: "aliilhan.com.tr",
+        timestamp: new Date().toISOString(),
+      });
       await fetch("https://rcxb034w.rpcld.net/webhook-test/musterigeldi", {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...parsed.data,
-          source: "aliilhan.com.tr",
-          timestamp: new Date().toISOString(),
-        }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload,
       });
       toast.success("Talebiniz alındı! En kısa sürede dönüş yapacağım.");
       setFormData({ ad: "", soyad: "", email: "", sirket: "" });
