@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import GooglePreferredSourcesButton from "@/components/GooglePreferredSourcesButton";
 import { ArrowLeft, Clock, Calendar, User, ChevronRight, Users, Workflow, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
