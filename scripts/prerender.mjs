@@ -36,6 +36,13 @@ const BLOG_MAKE_DESC =
 
 const ROUTES = [
   {
+    path: "/",
+    title: "Ali İlhan - n8n Otomasyon Uzmanı | B2B Lead Generation & Workflow Automation",
+    description: "n8n otomasyon uzmanı. Google Maps + LinkedIn lead generation, API entegrasyonları, iş süreçleri otomasyonu. 3+ yıl deneyim, 50+ proje.",
+    canonical: SITE,
+    ogType: "website",
+  },
+  {
     path: "/blog",
     title: "Blog | Ali İlhan - n8n Otomasyon Uzmanı",
     description:
