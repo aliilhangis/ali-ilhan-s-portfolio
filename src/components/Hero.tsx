@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase, Phone, BookOpen } from "lucide-react";
+import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase, Phone, BookOpen, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import profileImage from "@/assets/profile.jpeg";
 
