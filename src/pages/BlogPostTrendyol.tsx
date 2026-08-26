@@ -246,6 +246,19 @@ const BlogPostTrendyol = () => {
                 Bu analiz, n8n ve AI otomasyon uzmanı <Link to="/" className="text-primary hover:underline font-semibold">Ali İlhan</Link> tarafından hazırlanmıştır.
               </p>
             </Card>
+
+            {/* Google Preferred Sources CTA */}
+            <Card className="mt-8 p-6 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="text-center sm:text-left">
+                  <h4 className="font-bold text-foreground mb-1">Bu kaynağı Google'da takip edin</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Yeni vaka analizleri ve güncellemeler için aliilhan.com.tr'yi tercih edilen kaynak olarak işaretleyin.
+                  </p>
+                </div>
+                <GooglePreferredSourcesButton />
+              </div>
+            </Card>
           </div>
         </article>
       </div>
