@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase, Phone, BookOpen } from "lucide-react";
+import { Github, Linkedin, Youtube, Mail, ArrowDown, ShoppingBag, Briefcase, Phone, BookOpen, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import profileImage from "@/assets/profile.jpeg";
 
@@ -98,6 +98,20 @@ const Hero = () => {
               <Mail className="w-5 h-5" />
               İletişim
             </Button>
+          </div>
+
+          {/* Follow CTA */}
+          <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
+            <span className="text-sm text-muted-foreground">Bu kaynağı takip edin:</span>
+            <a
+              href="https://www.google.com/preferences/source?q=aliilhan.com.tr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-accent text-accent-foreground hover:shadow-glow transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <Star className="w-4 h-4" />
+              Google'da Tercih Et
+            </a>
           </div>
 
           {/* Social Links */}
