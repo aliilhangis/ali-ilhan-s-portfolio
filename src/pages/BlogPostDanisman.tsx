@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import GooglePreferredSourcesButton from "@/components/GooglePreferredSourcesButton";
+import GooglePreferredSourcesButton, { PREFERRED_SOURCES_ENABLED } from "@/components/GooglePreferredSourcesButton";
 import {
   ArrowLeft, Clock, Calendar, User, ChevronRight, Phone,
   Search, PenTool, Plug, Bot, FlaskConical, Activity, TrendingUp, BookOpen, ShieldCheck,
@@ -292,6 +292,8 @@ const BlogPostDanisman = () => {
               </p>
             </Card>
 
+            {/* Google Preferred Sources CTA (hidden until Google lists the site) */}
+            {PREFERRED_SOURCES_ENABLED && (
             <Card className="mt-8 p-6 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-center sm:text-left">
@@ -303,6 +305,7 @@ const BlogPostDanisman = () => {
                 <GooglePreferredSourcesButton />
               </div>
             </Card>
+            )}
           </div>
         </article>
       </div>
