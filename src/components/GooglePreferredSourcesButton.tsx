@@ -1,6 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
 
+// Google lists a site in its "Favorites" (preferred sources) tool only after
+// Google itself decides the site is eligible. Until aliilhan.com.tr shows up at
+// FAVORITES_URL, the button leads to "No results", so every Google CTA on the
+// site is hidden. Set this to true once the site appears there.
+export const PREFERRED_SOURCES_ENABLED = false;
+export const FAVORITES_URL = "https://www.google.com/preferences/favorites?q=aliilhan.com.tr";
+
 interface GooglePreferredSourcesButtonProps {
   variant?: "default" | "outline" | "compact";
   className?: string;
@@ -10,13 +17,15 @@ const GooglePreferredSourcesButton = ({
   variant = "default",
   className = "",
 }: GooglePreferredSourcesButtonProps) => {
+  if (!PREFERRED_SOURCES_ENABLED) return null;
+
   const baseStyles =
     "gap-2 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]";
 
   if (variant === "compact") {
     return (
       <a
-        href="https://www.google.com/preferences/source?q=aliilhan.com.tr"
+        href={FAVORITES_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-accent transition-colors ${className}`}
@@ -36,7 +45,7 @@ const GooglePreferredSourcesButton = ({
         asChild
       >
         <a
-          href="https://www.google.com/preferences/source?q=aliilhan.com.tr"
+          href={FAVORITES_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -54,7 +63,7 @@ const GooglePreferredSourcesButton = ({
       asChild
     >
       <a
-        href="https://www.google.com/preferences/source?q=aliilhan.com.tr"
+        href={FAVORITES_URL}
         target="_blank"
         rel="noopener noreferrer"
       >

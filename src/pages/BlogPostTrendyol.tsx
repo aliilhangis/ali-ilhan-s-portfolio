@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import GooglePreferredSourcesButton from "@/components/GooglePreferredSourcesButton";
+import GooglePreferredSourcesButton, { PREFERRED_SOURCES_ENABLED } from "@/components/GooglePreferredSourcesButton";
 import { ArrowLeft, Clock, Calendar, User, ChevronRight, Users, Workflow, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -247,7 +247,8 @@ const BlogPostTrendyol = () => {
               </p>
             </Card>
 
-            {/* Google Preferred Sources CTA */}
+            {/* Google Preferred Sources CTA (hidden until Google lists the site) */}
+            {PREFERRED_SOURCES_ENABLED && (
             <Card className="mt-8 p-6 border-primary/20 bg-gradient-to-br from-primary/5 to-accent/5">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-center sm:text-left">
@@ -259,6 +260,7 @@ const BlogPostTrendyol = () => {
                 <GooglePreferredSourcesButton />
               </div>
             </Card>
+            )}
           </div>
         </article>
       </div>
