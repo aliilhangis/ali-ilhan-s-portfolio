@@ -44,10 +44,10 @@ const Hero = () => {
               <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
                 Ali İlhan
               </span>
+              <span className="block mt-4 text-2xl md:text-3xl font-semibold text-foreground">
+                n8n Otomasyon Uzmanı
+              </span>
             </h1>
-            <p className="text-2xl md:text-3xl font-semibold text-foreground">
-              n8n Otomasyon Uzmanı
-            </p>
           </div>
 
           {/* Description */}

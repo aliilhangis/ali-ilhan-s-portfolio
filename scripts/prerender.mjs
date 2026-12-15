@@ -37,7 +37,7 @@ const BLOG_MAKE_DESC =
 const ROUTES = [
   {
     path: "/",
-    title: "Ali İlhan - n8n Otomasyon Uzmanı | B2B Lead Generation & Workflow Automation",
+    title: "n8n Otomasyon Uzmanı Ali İlhan | Lead Generation & AI Agent",
     description: "n8n otomasyon uzmanı. Google Maps + LinkedIn lead generation, API entegrasyonları, iş süreçleri otomasyonu. 3+ yıl deneyim, 50+ proje.",
     canonical: SITE,
     ogType: "website",
@@ -60,7 +60,7 @@ const ROUTES = [
   },
   {
     path: "/blog/trendyol-n8n-otomasyon",
-    title: `${BLOG_TRENDYOL_TITLE} | Ali İlhan`,
+    title: "Trendyol n8n Vaka Analizi: 700+ Workflow | Ali İlhan",
     description: BLOG_TRENDYOL_DESC,
     canonical: BLOG_TRENDYOL_URL,
     ogType: "article",
@@ -142,7 +142,7 @@ const ROUTES = [
   },
   {
     path: "/blog/n8n-vs-make-maliyet-karsilastirma",
-    title: `${BLOG_MAKE_TITLE} | Ali İlhan`,
+    title: "n8n vs Make Maliyet Karşılaştırması | Ali İlhan",
     description: BLOG_MAKE_DESC,
     canonical: BLOG_MAKE_URL,
     ogType: "article",

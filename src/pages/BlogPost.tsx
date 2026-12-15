@@ -18,7 +18,7 @@ const BlogPost = () => {
   return (
     <>
       <Helmet>
-        <title>n8n vs Make: Düşük Bütçeli Girişimler İçin Maliyet Karşılaştırma Tablosu | Ali İlhan</title>
+        <title>n8n vs Make Maliyet Karşılaştırması | Ali İlhan</title>
         <meta name="description" content="n8n ve Make (Integromat) detaylı maliyet karşılaştırması. Startup'lar ve küçük işletmeler için hangisi daha uygun? 2025 güncel fiyatlar." />
         <meta name="keywords" content="n8n vs make, n8n make karşılaştırma, n8n fiyat, make fiyat, n8n maliyet, integromat fiyat, workflow automation türkiye, startup otomasyon platformu, n8n self hosted maliyet, make vs n8n 2025" />
         <link rel="canonical" href="https://www.aliilhan.com.tr/blog/n8n-vs-make-maliyet-karsilastirma" />
