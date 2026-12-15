@@ -20,7 +20,7 @@ const HOST = "127.0.0.1";
 const PORT = Number(process.env.PRERENDER_PORT || 4177);
 
 // ---- Route metadata registry ------------------------------------------------
-// Keep in sync with each page's <Helmet> block.
+// Keep in sync with each page's <Helmet> block. Add every new page here.
 
 const BLOG_TRENDYOL_URL = `${SITE}/blog/trendyol-n8n-otomasyon`;
 const BLOG_TRENDYOL_TITLE =
@@ -40,6 +40,14 @@ const ROUTES = [
     title: "Ali İlhan - n8n Otomasyon Uzmanı | B2B Lead Generation & Workflow Automation",
     description: "n8n otomasyon uzmanı. Google Maps + LinkedIn lead generation, API entegrasyonları, iş süreçleri otomasyonu. 3+ yıl deneyim, 50+ proje.",
     canonical: SITE,
+    ogType: "website",
+  },
+  {
+    path: "/portfolio",
+    title: "Portföy | Ali İlhan - n8n Otomasyon Uzmanı",
+    description:
+      "Ali İlhan'ın n8n otomasyon, B2B lead generation ve AI agent projelerinden örnekler.",
+    canonical: `${SITE}/portfolio`,
     ogType: "website",
   },
   {
@@ -243,15 +251,18 @@ async function existingFile(pathname) {
   }
 }
 
-function createDistServer() {
+function createDistServer(shellHtml) {
   const server = createServer(async (req, res) => {
     const requested = safeDistPath(req.url || "/");
     const asset = await existingFile(requested);
-    const file = asset || join(DIST, "index.html");
-    const contentType = MIME_TYPES[extname(file)] || "application/octet-stream";
-
+    if (!asset || asset.endsWith("index.html")) {
+      res.writeHead(200, { "content-type": MIME_TYPES[".html"] });
+      res.end(shellHtml);
+      return;
+    }
+    const contentType = MIME_TYPES[extname(asset)] || "application/octet-stream";
     res.writeHead(200, { "content-type": contentType });
-    createReadStream(file).pipe(res);
+    createReadStream(asset).pipe(res);
   });
 
   return new Promise((resolveServer, rejectServer) => {
@@ -283,36 +294,61 @@ async function launchBrowser() {
   });
 }
 
-async function waitForRenderedHead(page, route) {
+// Wait until React has put real content into #root. We do not depend on
+// Helmet tags here: pages without a <Helmet> block (e.g. the home page) made
+// the old canonical-based wait time out and dropped every route to fallback.
+async function waitForRenderedContent(page) {
   await page.waitForFunction(
-    (expectedCanonical) => {
-      const canonical = document.querySelector('link[rel="canonical"]');
-      const title = document.querySelector("title");
-      return Boolean(
-        title?.textContent?.trim() && canonical?.getAttribute("href") === expectedCanonical,
-      );
+    () => {
+      const root = document.getElementById("root");
+      return Boolean(root && root.innerText && root.innerText.trim().length > 200);
     },
-    { timeout: 20000 },
-    route.canonical,
+    { timeout: 30000 },
   );
 }
 
 async function renderRoute(browser, route) {
   const page = await browser.newPage();
+
+  // Only load the site's own files. Analytics, fonts and the Page Agent widget
+  // are skipped so they are not baked into the HTML (they load normally for
+  // real visitors from index.html) and cannot keep the network busy.
+  await page.setRequestInterception(true);
+  page.on("request", (req) => {
+    const url = req.url();
+    if (url.startsWith(`http://${HOST}:${PORT}`) || url.startsWith("data:") || url.startsWith("blob:")) {
+      req.continue();
+    } else {
+      req.abort();
+    }
+  });
   page.on("console", (message) => {
     const type = message.type();
-    if (type === "error" || type === "warning") {
-      console.log(`[prerender:${route.path}] ${type}: ${message.text()}`);
+    if (type === "error") {
+      if (!message.text().includes("net::ERR_FAILED")) console.log(`[prerender:${route.path}] ${type}: ${message.text()}`);
     }
   });
 
   const url = `http://${HOST}:${PORT}${route.path}`;
   console.log(`[prerender] rendering ${route.path}`);
-  await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
-  await waitForRenderedHead(page, route);
-  const html = await page.content();
-  await page.close();
-  return html;
+  try {
+    // "load" instead of "networkidle0": some 3D demo pages keep the network
+    // busy forever. Readiness is decided by waitForRenderedContent below.
+    await page.goto(url, { waitUntil: "load", timeout: 60000 });
+    await waitForRenderedContent(page);
+    // Let lazy sections / effects settle briefly.
+    await new Promise((r) => setTimeout(r, 1500));
+    return await page.$eval("#root", (el) => el.innerHTML);
+  } finally {
+    await page.close();
+  }
+}
+
+function injectRoot(baseHtml, rootHtml) {
+  return baseHtml.replace(
+    /<div id="root"><\/div>/,
+    () => `<div id="root">${rootHtml}</div>`,
+  );
 }
 
 // ---- Fallback head rewriting ----------------------------------------------
@@ -387,37 +423,54 @@ function outputPathFor(path) {
 }
 
 async function main() {
-  const server = await createDistServer();
+  // Read the untouched SPA shell once, before anything in dist/ is overwritten.
+  const base = await readFile(join(DIST, "index.html"), "utf8");
+  if (!base.includes('<div id="root"></div>')) {
+    throw new Error('dist/index.html has no empty <div id="root"></div>');
+  }
+
+  const server = await createDistServer(base);
+  const results = [];
   let browser;
+  let rendered = 0;
 
   try {
-    browser = await launchBrowser();
-    for (const route of ROUTES) {
-      const renderedHtml = await renderRoute(browser, route);
-      const html = rewriteHtml(renderedHtml, route, { includeJsonLd: false });
-      const out = outputPathFor(route.path);
-      await mkdir(dirname(out), { recursive: true });
-      await writeFile(out, html, "utf8");
-      console.log(`[prerender] wrote ${out}`);
+    try {
+      browser = await launchBrowser();
+    } catch (err) {
+      console.error("[prerender] could not launch Chromium:", err);
     }
-  } catch (err) {
-    console.error("[prerender] browser render failed:", err);
-    console.log("[prerender] falling back to static head injection so deploy can continue");
 
-    const base = await readFile(join(DIST, "index.html"), "utf8");
     for (const route of ROUTES) {
-      const html = rewriteHtml(base, route);
-      const out = outputPathFor(route.path);
-      await mkdir(dirname(out), { recursive: true });
-      await writeFile(out, html, "utf8");
-      console.log(`[prerender] wrote ${out}`);
+      let html;
+      if (browser) {
+        try {
+          const rootHtml = await renderRoute(browser, route);
+          html = rewriteHtml(injectRoot(base, rootHtml), route);
+          rendered += 1;
+          console.log(`[prerender] ${route.path}: ${rootHtml.length} chars of body HTML`);
+        } catch (err) {
+          console.error(`[prerender] ${route.path} failed, using head-only fallback:`, err.message);
+        }
+      }
+      if (!html) html = rewriteHtml(base, route);
+      results.push({ route, html });
     }
   } finally {
     if (browser) await browser.close();
     await new Promise((resolveClose) => server.close(resolveClose));
   }
 
-  console.log(`[prerender] done — ${ROUTES.length} route(s) prerendered`);
+  // Write only after every route is rendered, so the dev server kept serving
+  // the clean shell the whole time.
+  for (const { route, html } of results) {
+    const out = outputPathFor(route.path);
+    await mkdir(dirname(out), { recursive: true });
+    await writeFile(out, html, "utf8");
+    console.log(`[prerender] wrote ${out}`);
+  }
+
+  console.log(`[prerender] done — ${rendered}/${ROUTES.length} route(s) rendered with body content`);
 }
 
 main().catch((err) => {
