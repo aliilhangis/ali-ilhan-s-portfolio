@@ -15,7 +15,7 @@ const BlogPostTrendyol = () => {
   return (
     <>
       <Helmet>
-        <title>{TITLE} | Ali İlhan</title>
+        <title>Trendyol n8n Vaka Analizi: 700+ Workflow | Ali İlhan</title>
         <meta name="description" content={DESCRIPTION} />
         <meta name="keywords" content="trendyol n8n, n8n vaka analizi, n8n otomasyon, workflow governance, kurumsal otomasyon, n8n türkiye, ai automation türkiye" />
         <link rel="canonical" href={URL} />
