@@ -10,6 +10,7 @@ import Portfolio from "./pages/Portfolio";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import BlogPostTrendyol from "./pages/BlogPostTrendyol";
+import BlogPostDanisman from "./pages/BlogPostDanisman";
 import AutomationAiChatbot from "./pages/AutomationAiChatbot";
 import AutomationSocialMediaScraper from "./pages/AutomationSocialMediaScraper";
 import AutomationWebsiteChecker from "./pages/AutomationWebsiteChecker";
@@ -32,6 +33,7 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/n8n-vs-make-maliyet-karsilastirma" element={<BlogPost />} />
             <Route path="/blog/trendyol-n8n-otomasyon" element={<BlogPostTrendyol />} />
+            <Route path="/blog/n8n-otomasyon-danismani-ne-yapar" element={<BlogPostDanisman />} />
             <Route path="/automations/ai-chatbot" element={<AutomationAiChatbot />} />
             <Route path="/automations/social-media-scraper" element={<AutomationSocialMediaScraper />} />
             <Route path="/automations/website-checker" element={<AutomationWebsiteChecker />} />
