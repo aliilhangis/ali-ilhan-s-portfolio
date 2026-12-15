@@ -7,7 +7,7 @@
 
 import { createServer } from "node:http";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
-import { createReadStream } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import chromium from "@sparticuz/chromium";
@@ -34,6 +34,16 @@ const BLOG_MAKE_TITLE =
 const BLOG_MAKE_DESC =
   "n8n ve Make (Integromat) detaylı maliyet karşılaştırması. Startup'lar ve küçük işletmeler için hangisi daha uygun? 2025 güncel fiyatlar.";
 
+const DANISMAN_URL = `${SITE}/blog/n8n-otomasyon-danismani-ne-yapar`;
+const DANISMAN_TITLE =
+  "n8n Otomasyon Danışmanı Ne Yapar? Görevleri, Süreci ve Seçim Kriterleri";
+const DANISMAN_DESC =
+  "n8n otomasyon danışmanının görevleri: süreç analizi, workflow tasarımı, API ve yapay zeka entegrasyonu, test, izleme ve optimizasyon. Çalışma süreci, sektör örnekleri ve danışman seçerken dikkat edilecekler.";
+// Same FAQ data the page renders, so the visible text and FAQPage schema match.
+const DANISMAN_SSS = JSON.parse(
+  readFileSync(resolve(__dirname, "..", "src", "data", "danisman-sss.json"), "utf8"),
+);
+
 const ROUTES = [
   {
     path: "/",
@@ -57,6 +67,52 @@ const ROUTES = [
       "n8n otomasyon, workflow automation, lead generation ve API entegrasyonları hakkında blog yazıları.",
     canonical: `${SITE}/blog`,
     ogType: "website",
+  },
+  {
+    path: "/blog/n8n-otomasyon-danismani-ne-yapar",
+    title: "n8n Otomasyon Danışmanı Ne Yapar? | Ali İlhan",
+    description: DANISMAN_DESC,
+    canonical: DANISMAN_URL,
+    ogType: "article",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: DANISMAN_TITLE,
+        description: DANISMAN_DESC,
+        inLanguage: "tr-TR",
+        author: {
+          "@type": "Person",
+          name: "Ali İlhan",
+          url: SITE,
+          jobTitle: "n8n Otomasyon Danışmanı",
+          sameAs: ["https://www.linkedin.com/in/aliiilhan/"],
+        },
+        publisher: { "@type": "Person", name: "Ali İlhan", url: SITE },
+        datePublished: "2026-12-15",
+        dateModified: "2026-12-15",
+        mainEntityOfPage: { "@type": "WebPage", "@id": DANISMAN_URL },
+        about: ["otomasyon danışmanlığı", "n8n", "iş süreçleri otomasyonu", "yapay zeka otomasyonu"],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: DANISMAN_SSS.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+          { "@type": "ListItem", position: 3, name: "n8n Otomasyon Danışmanı Ne Yapar?", item: DANISMAN_URL },
+        ],
+      },
+    ],
   },
   {
     path: "/blog/trendyol-n8n-otomasyon",

@@ -7,6 +7,14 @@ import { Helmet } from "react-helmet-async";
 
 const blogPosts = [
   {
+    slug: "n8n-otomasyon-danismani-ne-yapar",
+    title: "n8n Otomasyon Danışmanı Ne Yapar? Görevleri, Süreci ve Seçim Kriterleri",
+    description: "Süreç analizinden yapay zeka entegrasyonuna, testten optimizasyona: bir n8n otomasyon danışmanının görevleri, çalışma süreci ve sektör örnekleri.",
+    date: "2026-12-15",
+    readTime: "8 dakika",
+    tags: ["n8n", "Otomasyon Danışmanlığı", "Rehber"],
+  },
+  {
     slug: "trendyol-n8n-otomasyon",
     title: "Trendyol n8n'i Nasıl Kullanıyor? 700+ Workflow ile Otomasyon Ölçeklendirme",
     description: "Trendyol'un n8n ile bir yılda 1000+ kullanıcıya ve 700+ aktif workflow'a nasıl ulaştığını, governance yaklaşımını ve KOBİ'ler için çıkarımları anlatan vaka analizi.",

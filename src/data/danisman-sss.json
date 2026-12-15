@@ -1,0 +1,26 @@
+[
+  {
+    "q": "n8n otomasyon danışmanı ne yapar?",
+    "a": "n8n otomasyon danışmanı, bir şirketin tekrar eden manuel işlerini inceler, hangilerinin otomatikleştirilmeye değdiğini belirler ve bu işleri n8n üzerinde çalışan iş akışlarına (workflow) dönüştürür. İşi süreç analiziyle başlar; kurulum, API ve yapay zeka entegrasyonu, test, canlıya alma, izleme ve ekibe devirle devam eder."
+  },
+  {
+    "q": "Otomasyon danışmanı ile yazılım geliştirici arasındaki fark nedir?",
+    "a": "Yazılım geliştirici genelde tanımı yapılmış bir işi koda döker. Otomasyon danışmanı ise önce hangi işin otomatikleşmesi gerektiğine ve getirisine karar verir, sonra bunu çoğunlukla n8n gibi low-code araçlarla, gerektiğinde küçük kod parçalarıyla kurar. Odak noktası kod değil, iş sürecinin kendisidir."
+  },
+  {
+    "q": "Hangi işler n8n ile otomatikleştirilebilir?",
+    "a": "Kurala bağlı ve tekrar eden hemen her iş: e-postadan gelen teklif ve siparişleri okuyup tabloya veya ERP'ye aktarmak, müşteri adayı listesi çıkarıp zenginleştirmek, WhatsApp veya web sitesi üzerinden randevu ve soru yanıtlamak, raporları otomatik hazırlamak, sistemler arasında veri eşitlemek ve sosyal medya içerik akışlarını yönetmek bunlardan bazıları."
+  },
+  {
+    "q": "Bir otomasyon projesi ne kadar sürer?",
+    "a": "Tek bir süreci kapsayan basit bir otomasyon genelde birkaç gün ile bir hafta arasında canlıya alınır. Birden fazla sisteme bağlanan, yapay zeka adımı içeren veya onay akışı olan projeler birkaç haftaya yayılabilir. En doğru süre, keşif görüşmesinde süreç haritası çıkarıldıktan sonra belli olur."
+  },
+  {
+    "q": "n8n kendi sunucumuzda mı çalışmalı, bulutta mı?",
+    "a": "Veri gizliliği önemliyse veya çok sayıda çalıştırma bekleniyorsa n8n'i kendi sunucunuzda (self-hosted) çalıştırmak hem maliyet hem kontrol açısından avantajlıdır. Hızlı başlamak ve sunucu yönetmek istemeyen küçük ekipler için n8n Cloud daha pratiktir. Danışman bu kararı veri türüne, hacme ve ekibin teknik kapasitesine bakarak verir."
+  },
+  {
+    "q": "Otomasyon kurulduktan sonra bakımını kim yapar?",
+    "a": "İyi bir otomasyon projesi dokümantasyon ve kısa bir ekip eğitimiyle teslim edilir; böylece basit değişiklikleri şirket içinden yapabilirsiniz. API değişiklikleri, yeni entegrasyonlar ve hata takibi için danışmanla aylık destek anlaşması yapmak yaygın bir modeldir."
+  }
+]
