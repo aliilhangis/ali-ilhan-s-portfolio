@@ -44,6 +44,15 @@ const DANISMAN_SSS = JSON.parse(
   readFileSync(resolve(__dirname, "..", "src", "data", "danisman-sss.json"), "utf8"),
 );
 
+const SELFHOSTED_URL = `${SITE}/blog/n8n-self-hosted-kurulum-rehberi`;
+const SELFHOSTED_TITLE =
+  "n8n Self-Hosted Kurulum Rehberi: Docker, PostgreSQL, SSL ve Ölçeklendirme";
+const SELFHOSTED_DESC =
+  "n8n'i kendi sunucunuza canlı ortama hazır kurun: Docker Compose, PostgreSQL, Caddy ile reverse proxy ve otomatik SSL, yedekleme, güncelleme ve queue mode ile ölçeklendirme. Kopyalanabilir dosyalarla adım adım.";
+const SELFHOSTED_SSS = JSON.parse(
+  readFileSync(resolve(__dirname, "..", "src", "data", "selfhosted-sss.json"), "utf8"),
+);
+
 const ROUTES = [
   {
     path: "/",
@@ -67,6 +76,52 @@ const ROUTES = [
       "n8n otomasyon, workflow automation, lead generation ve API entegrasyonları hakkında blog yazıları.",
     canonical: `${SITE}/blog`,
     ogType: "website",
+  },
+  {
+    path: "/blog/n8n-self-hosted-kurulum-rehberi",
+    title: "n8n Self-Hosted Kurulum Rehberi (Docker + PostgreSQL) | Ali İlhan",
+    description: SELFHOSTED_DESC,
+    canonical: SELFHOSTED_URL,
+    ogType: "article",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        headline: SELFHOSTED_TITLE,
+        description: SELFHOSTED_DESC,
+        inLanguage: "tr-TR",
+        author: {
+          "@type": "Person",
+          name: "Ali İlhan",
+          url: SITE,
+          jobTitle: "n8n Otomasyon Danışmanı",
+          sameAs: ["https://www.linkedin.com/in/aliiilhan/"],
+        },
+        publisher: { "@type": "Person", name: "Ali İlhan", url: SITE },
+        datePublished: "2026-12-20",
+        dateModified: "2026-12-20",
+        mainEntityOfPage: { "@type": "WebPage", "@id": SELFHOSTED_URL },
+        about: ["n8n self-hosted", "Docker", "PostgreSQL", "reverse proxy", "SSL", "n8n queue mode"],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: SELFHOSTED_SSS.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+          { "@type": "ListItem", position: 3, name: "n8n Self-Hosted Kurulum Rehberi", item: SELFHOSTED_URL },
+        ],
+      },
+    ],
   },
   {
     path: "/blog/n8n-otomasyon-danismani-ne-yapar",
