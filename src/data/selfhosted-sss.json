@@ -1,0 +1,30 @@
+[
+  {
+    "q": "n8n self-hosted ücretsiz mi?",
+    "a": "n8n'in Community Edition sürümü kendi sunucunuzda ücretsiz çalışır; workflow ve çalıştırma sayısı için lisans ücreti ödemezsiniz. Ödediğiniz şey sunucu (VPS) ücreti ve kurulum, bakım için harcanan emektir. SSO, gelişmiş yetkilendirme ve bazı kurumsal özellikler için ücretli lisans gerekir."
+  },
+  {
+    "q": "n8n kurmak için nasıl bir sunucu gerekir?",
+    "a": "Küçük ve orta ölçekli kullanım için 2 vCPU, 4 GB RAM ve 40 GB SSD'li bir VPS ile Ubuntu 24.04 yeterlidir. Yoğun yapay zeka adımları, büyük dosyalar veya günde on binlerce çalıştırma bekleniyorsa RAM'i artırmak ya da queue mode ile worker eklemek gerekir."
+  },
+  {
+    "q": "n8n için SQLite mi PostgreSQL mi kullanmalıyım?",
+    "a": "Deneme kurulumları için varsayılan SQLite yeterlidir. Canlı ortamda PostgreSQL kullanın: eşzamanlı çalıştırmalarda daha kararlıdır, yedeklemesi kolaydır ve queue mode ile ölçeklendirme için şarttır."
+  },
+  {
+    "q": "n8n'e SSL sertifikası nasıl eklenir?",
+    "a": "En pratik yol, n8n'in önüne Caddy veya Nginx gibi bir reverse proxy koymaktır. Caddy, alan adınız sunucuya yönlendirildiğinde Let's Encrypt sertifikasını kendisi alır ve yeniler. n8n tarafında N8N_PROTOCOL=https ve WEBHOOK_URL değerlerinin alan adınızla ayarlanması gerekir."
+  },
+  {
+    "q": "N8N_ENCRYPTION_KEY kaybolursa ne olur?",
+    "a": "n8n, kaydedilen tüm kimlik bilgilerini (API anahtarları, şifreler, OAuth token'ları) bu anahtarla şifreler. Anahtar kaybolursa veritabanı yedeğiniz olsa bile bu kimlik bilgilerini açamazsınız ve hepsini yeniden girmeniz gerekir. Anahtarı veritabanı yedeğinden ayrı, güvenli bir yerde saklayın."
+  },
+  {
+    "q": "Self-hosted n8n KVKK açısından avantajlı mı?",
+    "a": "Sunucuyu Türkiye'de veya kendi seçtiğiniz bir veri merkezinde barındırdığınızda kişisel verinin nerede saklandığını siz belirlersiniz. Bu, KVKK uyumunu kolaylaştırır; ancak tek başına yeterli değildir. Workflow'ların veriyi hangi dış servislere (yapay zeka API'leri, CRM'ler) gönderdiğini de ayrıca kontrol etmek gerekir."
+  },
+  {
+    "q": "n8n nasıl güncellenir?",
+    "a": "Önce veritabanının ve n8n veri klasörünün yedeğini alın, ardından .env dosyasındaki sürüm numarasını değiştirip docker compose pull ve docker compose up -d komutlarını çalıştırın. Ana sürüm geçişlerinden önce n8n'in breaking changes notlarını okuyun ve mümkünse önce test ortamında deneyin."
+  }
+]

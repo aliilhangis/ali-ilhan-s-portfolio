@@ -7,6 +7,14 @@ import { Helmet } from "react-helmet-async";
 
 const blogPosts = [
   {
+    slug: "n8n-self-hosted-kurulum-rehberi",
+    title: "n8n Self-Hosted Kurulum Rehberi: Docker, PostgreSQL, SSL ve Ölçeklendirme",
+    description: "n8n'i kendi sunucunuza canlı ortama hazır kurun: Docker Compose, PostgreSQL, Caddy ile otomatik SSL, yedekleme, güncelleme ve queue mode ile ölçeklendirme.",
+    date: "2026-12-20",
+    readTime: "10 dakika",
+    tags: ["n8n", "Self-Hosted", "Docker", "Teknik Rehber"],
+  },
+  {
     slug: "n8n-otomasyon-danismani-ne-yapar",
     title: "n8n Otomasyon Danışmanı Ne Yapar? Görevleri, Süreci ve Seçim Kriterleri",
     description: "Süreç analizinden yapay zeka entegrasyonuna, testten optimizasyona: bir n8n otomasyon danışmanının görevleri, çalışma süreci ve sektör örnekleri.",
