@@ -57,7 +57,7 @@ const ROUTES = [
   {
     path: "/",
     title: "n8n Otomasyon Danışmanlığı ve Kurulum | Ali İlhan",
-    description: "n8n otomasyon uzmanı. Google Maps + LinkedIn lead generation, API entegrasyonları, iş süreçleri otomasyonu. 3+ yıl deneyim, 50+ proje.",
+    description: "İşletmeniz için n8n danışmanlığı, kurulum ve entegrasyon. Lead bulma, API bağlantıları ve AI agent çözümleri. 50+ proje. Ücretsiz 15 dk görüşme.",
     canonical: SITE,
     ogType: "website",
   },
