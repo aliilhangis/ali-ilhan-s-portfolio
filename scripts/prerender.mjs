@@ -56,7 +56,7 @@ const SELFHOSTED_SSS = JSON.parse(
 const ROUTES = [
   {
     path: "/",
-    title: "n8n Otomasyon Uzmanı Ali İlhan | Lead Generation & AI Agent",
+    title: "n8n Otomasyon Danışmanlığı ve Kurulum | Ali İlhan",
     description: "n8n otomasyon uzmanı. Google Maps + LinkedIn lead generation, API entegrasyonları, iş süreçleri otomasyonu. 3+ yıl deneyim, 50+ proje.",
     canonical: SITE,
     ogType: "website",
