@@ -1,0 +1,44 @@
+# Ali İlhan: n8n Otomasyon Danışmanı
+
+> Ali İlhan, İzmir merkezli bir n8n otomasyon danışmanıdır. Türkiye'deki işletmeler için n8n danışmanlığı, kurulum, API entegrasyonu, B2B lead generation ve yapay zeka ajanı (AI agent) çözümleri geliştirir.
+
+Site dili Türkçedir. Çalışmaya ücretsiz 15 dakikalık bir danışmanlık görüşmesiyle başlanabilir.
+
+Hizmetler:
+
+- n8n workflow tasarımı: iş süreçlerini görsel iş akışlarına dönüştürme, kurulum ve eğitim desteği
+- Otomasyon stratejisi: işletmeye özel otomasyon yol haritası ve süreç optimizasyonu
+- Yapay zeka entegrasyonu: GPT, Claude ve diğer modelleri n8n iş akışlarına bağlama, AI agent geliştirme
+- Özel entegrasyonlar: webhook, API ve özel node'larla geliştirilen otomasyonlar
+- B2B lead generation: Google Maps ve LinkedIn üzerinden potansiyel müşteri verisi toplama ve zenginleştirme
+
+## Ana sayfalar
+
+- [Ana sayfa](https://www.aliilhan.com.tr/): hizmetler, referanslar, hazır n8n şablonları ve iletişim formu
+- [Portföy](https://www.aliilhan.com.tr/portfolio): n8n otomasyon, B2B lead generation ve AI agent projelerinden örnekler
+- [Blog](https://www.aliilhan.com.tr/blog): n8n, iş akışı otomasyonu ve API entegrasyonları hakkında yazılar
+
+## Blog yazıları
+
+- [n8n Self-Hosted Kurulum Rehberi](https://www.aliilhan.com.tr/blog/n8n-self-hosted-kurulum-rehberi): Docker Compose, PostgreSQL, Caddy ile SSL, yedekleme, güncelleme ve queue mode ile ölçeklendirme
+- [n8n Otomasyon Danışmanı Ne Yapar?](https://www.aliilhan.com.tr/blog/n8n-otomasyon-danismani-ne-yapar): görevler, çalışma süreci, sektör örnekleri ve danışman seçim kriterleri
+- [Trendyol n8n'i Nasıl Kullanıyor?](https://www.aliilhan.com.tr/blog/trendyol-n8n-otomasyon): 700'den fazla aktif workflow, governance yaklaşımı ve KOBİ'ler için çıkarımlar
+- [n8n vs Make Maliyet Karşılaştırması](https://www.aliilhan.com.tr/blog/n8n-vs-make-maliyet-karsilastirma): düşük bütçeli girişimler için maliyet tablosu (2025 fiyatlarıyla)
+
+## Otomasyon demoları
+
+- [AI Chatbot](https://www.aliilhan.com.tr/automations/ai-chatbot): n8n üzerinde Claude ile çalışan, belge destekli asistan
+- [Sosyal Medya Çekim Aracı](https://www.aliilhan.com.tr/automations/social-media-scraper): Instagram, TikTok, X ve Google verilerini Google Sheets'e yazan iş akışı
+- [Website Uptime Checker](https://www.aliilhan.com.tr/automations/website-checker): sitelerin erişilebilirliğini izleyip hata durumunda bildirim gönderen iş akışı
+- [Lead Enrichment](https://www.aliilhan.com.tr/automations/lead-enrichment): şirket alan adından Firecrawl ve Claude ile iş sinyalleri çıkaran iş akışı
+
+## İletişim
+
+- [Ücretsiz 15 dakikalık görüşme](https://calendly.com/aliilhann/new-meeting): Calendly üzerinden randevu
+- [LinkedIn](https://www.linkedin.com/in/aliiilhan/): Ali İlhan'ın profili
+
+## Optional
+
+- [LeadScraper](https://app.aliilhan.com.tr/): Google Maps ve LinkedIn üzerinden müşteri adayı bulma uygulaması
+- [Gumroad](https://aliilhann.gumroad.com/): hazır otomasyon şablonları
+- [YouTube](https://youtube.com/@the_aliilhan): eğitim içerikleri
