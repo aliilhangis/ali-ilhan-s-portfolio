@@ -257,6 +257,8 @@ const BlogPostDanisman = () => {
                 maliyeti doğrudan etkiler. Bu yüzden sağlıklı bir teklif ancak süreç haritası çıkarıldıktan sonra verilebilir.
                 Hizmetin kapsamını ve KOBİ örneklerini{" "}
                 <Link to="/n8n-danismanligi" className="text-primary hover:underline">n8n danışmanlığı</Link> sayfasında bulabilirsiniz.
+                Hangi sistemlerin nasıl bağlandığını{" "}
+                <Link to="/n8n-danismanligi#n8n-entegrasyon-hizmeti" className="text-primary hover:underline">n8n entegrasyon hizmeti</Link> bölümünde anlattım.
               </p>
             </section>
 

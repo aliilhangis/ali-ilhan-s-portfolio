@@ -427,6 +427,10 @@ const BlogPostSelfHosted = () => {
                 n8n'i kendi sunucunuza kurmak, mevcut kurulumunuzu PostgreSQL'e taşımak ya da queue mode'a geçmek istiyorsanız 15 dakikalık ücretsiz
                 görüşmede ihtiyacınızı konuşalım.
               </p>
+              <p className="text-muted-foreground mb-4">
+                Kurulumu ve sistemlerinizi bağlamayı bana bırakmak isterseniz{" "}
+                <Link to="/n8n-danismanligi" className="text-primary hover:underline">n8n entegrasyon hizmetine</Link> bakabilirsiniz.
+              </p>
               <Button asChild className="gap-2">
                 <a href={CALENDLY} target="_blank" rel="noopener noreferrer">
                   <Phone className="w-4 h-4" />

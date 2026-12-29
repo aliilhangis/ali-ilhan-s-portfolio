@@ -55,7 +55,7 @@ const SELFHOSTED_SSS = JSON.parse(
 
 const HIZMET_URL = `${SITE}/n8n-danismanligi`;
 const HIZMET_DESC =
-  "KOBİ'ler için n8n danışmanlığı: CRM entegrasyonu, webhook ve API, e-ticaret otomasyonu, AI agent, bakım ve KVKK'ya dikkat eden kurulum. Örnek senaryolar ve ücretsiz 15 dk görüşme.";
+  "n8n entegrasyon hizmeti ve danışmanlık: CRM, ERP, e-ticaret, WhatsApp ve API bağlantıları, AI agent, bakım. Ücretsiz 15 dk görüşme.";
 const HIZMET_ICERIK = JSON.parse(
   readFileSync(resolve(__dirname, "..", "src", "data", "danismanlik.json"), "utf8"),
 );
@@ -70,7 +70,7 @@ const ROUTES = [
   },
   {
     path: "/n8n-danismanligi",
-    title: "n8n Danışmanlığı: CRM, E-ticaret ve AI Agent | Ali İlhan",
+    title: "n8n Danışmanlığı ve Entegrasyon Hizmeti | Ali İlhan",
     description: HIZMET_DESC,
     canonical: HIZMET_URL,
     ogType: "website",
@@ -79,7 +79,7 @@ const ROUTES = [
         "@context": "https://schema.org",
         "@type": "Service",
         name: "n8n Danışmanlığı",
-        serviceType: "n8n otomasyon danışmanlığı",
+        serviceType: ["n8n otomasyon danışmanlığı", "n8n entegrasyon hizmeti"],
         description: HIZMET_DESC,
         url: HIZMET_URL,
         areaServed: { "@type": "Country", name: "Türkiye" },

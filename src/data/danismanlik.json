@@ -107,6 +107,10 @@
       "a": "Tek başına sağlamaz. n8n'i kendi sunucunuzda çalıştırmak verinin nerede durduğunu kontrol etmenizi kolaylaştırır; aydınlatma metni, saklama süreleri ve yurt dışına aktarım gibi yükümlülükler ise işletmenizde kalır. Hukuki değerlendirme için KVKK alanında çalışan bir uzmana danışmanız gerekir."
     },
     {
+      "q": "n8n entegrasyon hizmeti ne kadar sürer?",
+      "a": "Süreyi bağlanacak sistem sayısı ve API erişiminin hazır olup olmaması belirler. Hazır bağlantısı olan iki sistem arasındaki basit bir akış, ERP bağlantısı içeren bir projeden çok daha kısa sürer. Net süreyi, süreci konuştuktan sonra teklifle birlikte veririm."
+    },
+    {
       "q": "n8n danışmanlığı ücreti nasıl belirlenir?",
       "a": "Bağlanacak sistem sayısı, hazır entegrasyonu olmayan programlar, yapay zeka adımları, istisna kuralları ve sonrasındaki destek ihtiyacı ücreti belirler. Bu yüzden teklif, süreç konuşulduktan sonra verilir. İlk 15 dakikalık görüşme ücretsizdir."
     }

@@ -14,9 +14,9 @@ import ICERIK from "@/data/danismanlik.json";
 // Head tags and JSON-LD for this page are also defined in scripts/prerender.mjs
 // (the crawler-visible HTML). Keep the two in sync.
 const URL = "https://www.aliilhan.com.tr/n8n-danismanligi";
-const PAGE_TITLE = "n8n Danışmanlığı: CRM, E-ticaret ve AI Agent | Ali İlhan";
+const PAGE_TITLE = "n8n Danışmanlığı ve Entegrasyon Hizmeti | Ali İlhan";
 const DESCRIPTION =
-  "KOBİ'ler için n8n danışmanlığı: CRM entegrasyonu, webhook ve API, e-ticaret otomasyonu, AI agent, bakım ve KVKK'ya dikkat eden kurulum. Örnek senaryolar ve ücretsiz 15 dk görüşme.";
+  "n8n entegrasyon hizmeti ve danışmanlık: CRM, ERP, e-ticaret, WhatsApp ve API bağlantıları, AI agent, bakım. Ücretsiz 15 dk görüşme.";
 const CALENDLY = "https://calendly.com/aliilhann/new-meeting";
 
 const IKONLAR: Record<string, LucideIcon> = {
@@ -27,6 +27,15 @@ const IKONLAR: Record<string, LucideIcon> = {
   "bakim-destek": Wrench,
   "kvkk-veri-guvenligi": ShieldCheck,
 };
+
+const baglantilar = [
+  { sistem: "HubSpot, Zoho CRM, Salesforce, Pipedrive", yontem: "n8n'in hazır bağlantısıyla" },
+  { sistem: "Shopify, WooCommerce", yontem: "n8n'in hazır bağlantısıyla" },
+  { sistem: "Trendyol gibi pazaryerleri", yontem: "Satıcı API'siyle" },
+  { sistem: "ERP ve muhasebe programları", yontem: "API, veritabanı veya Excel/CSV aktarımıyla" },
+  { sistem: "WhatsApp, e-posta, Slack", yontem: "Hazır bağlantı veya API ile" },
+  { sistem: "Google Sheets, PostgreSQL, Supabase", yontem: "n8n'in hazır bağlantısıyla" },
+];
 
 const teslim = [
   { baslik: "Çalışan iş akışları", metin: "Kendi n8n hesabınızda veya sunucunuzda, sizin adınıza kurulu." },
@@ -77,7 +86,7 @@ const N8nDanismanligi = () => {
           </nav>
           <Badge className="mb-4 bg-primary/20 text-primary border-primary/30">Hizmet</Badge>
           <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight text-foreground">
-            KOBİ'ler için n8n danışmanlığı
+            KOBİ'ler için n8n danışmanlığı ve entegrasyon hizmeti
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">
             Ekibinizin her gün elle yaptığı işleri n8n üzerinde çalışan iş akışlarına dönüştürüyorum: CRM entegrasyonu,
@@ -111,6 +120,36 @@ const N8nDanismanligi = () => {
           </div>
           <p className="text-sm text-muted-foreground mt-4">
             Aşağıdaki işletme örnekleri, hizmetin nasıl uygulandığını anlatan temsili senaryolardır.
+          </p>
+        </section>
+
+        <section id="n8n-entegrasyon-hizmeti" className="scroll-mt-24">
+          <h2 className={h2Class}>n8n entegrasyon hizmeti: hangi sistemler bağlanır?</h2>
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            n8n entegrasyon hizmeti, kullandığınız programların birbirine elle veri taşımadan bağlanmasıdır. Yöntemi
+            programın neye izin verdiği belirler.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-border/50">
+              <thead>
+                <tr className="bg-primary/10 text-left">
+                  <th className="p-3 text-foreground font-semibold">Sistem</th>
+                  <th className="p-3 text-foreground font-semibold">Nasıl bağlanır?</th>
+                </tr>
+              </thead>
+              <tbody>
+                {baglantilar.map((b) => (
+                  <tr key={b.sistem} className="border-t border-border/50">
+                    <td className="p-3 font-medium align-top text-foreground">{b.sistem}</td>
+                    <td className="p-3 text-muted-foreground">{b.yontem}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-muted-foreground leading-relaxed mt-6">
+            Programınız listede yoksa ilk görüşmede adını söyleyin. API'si veya dışa aktarımı olup olmadığına bakar,
+            bağlanamıyorsa bunu baştan söylerim.
           </p>
         </section>
 
