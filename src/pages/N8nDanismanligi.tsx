@@ -59,7 +59,9 @@ const GorusmeButonu = () => (
 const N8nDanismanligi = () => {
   // Client-side navigation keeps the old scroll position; start at the top.
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
+    const { hash } = window.location;
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   return (
