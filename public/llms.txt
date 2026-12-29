@@ -15,6 +15,7 @@ Hizmetler:
 ## Ana sayfalar
 
 - [Ana sayfa](https://www.aliilhan.com.tr/): hizmetler, referanslar, hazır n8n şablonları ve iletişim formu
+- [n8n Danışmanlığı](https://www.aliilhan.com.tr/n8n-danismanligi): CRM entegrasyonu, webhook ve API, e-ticaret otomasyonu, AI agent, bakım ve KVKK'ya dikkat eden kurulum; KOBİ senaryoları ve sık sorulan sorular
 - [Portföy](https://www.aliilhan.com.tr/portfolio): n8n otomasyon, B2B lead generation ve AI agent projelerinden örnekler
 - [Blog](https://www.aliilhan.com.tr/blog): n8n, iş akışı otomasyonu ve API entegrasyonları hakkında yazılar
 

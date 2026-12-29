@@ -53,6 +53,13 @@ const SELFHOSTED_SSS = JSON.parse(
   readFileSync(resolve(__dirname, "..", "src", "data", "selfhosted-sss.json"), "utf8"),
 );
 
+const HIZMET_URL = `${SITE}/n8n-danismanligi`;
+const HIZMET_DESC =
+  "KOBİ'ler için n8n danışmanlığı: CRM entegrasyonu, webhook ve API, e-ticaret otomasyonu, AI agent, bakım ve KVKK'ya dikkat eden kurulum. Örnek senaryolar ve ücretsiz 15 dk görüşme.";
+const HIZMET_ICERIK = JSON.parse(
+  readFileSync(resolve(__dirname, "..", "src", "data", "danismanlik.json"), "utf8"),
+);
+
 const ROUTES = [
   {
     path: "/",
@@ -60,6 +67,57 @@ const ROUTES = [
     description: "İşletmeniz için n8n danışmanlığı, kurulum ve entegrasyon. Lead bulma, API bağlantıları ve AI agent çözümleri. 50+ proje. Ücretsiz 15 dk görüşme.",
     canonical: SITE,
     ogType: "website",
+  },
+  {
+    path: "/n8n-danismanligi",
+    title: "n8n Danışmanlığı: CRM, E-ticaret ve AI Agent | Ali İlhan",
+    description: HIZMET_DESC,
+    canonical: HIZMET_URL,
+    ogType: "website",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "n8n Danışmanlığı",
+        serviceType: "n8n otomasyon danışmanlığı",
+        description: HIZMET_DESC,
+        url: HIZMET_URL,
+        areaServed: { "@type": "Country", name: "Türkiye" },
+        audience: { "@type": "BusinessAudience", audienceType: "KOBİ" },
+        provider: {
+          "@type": "Person",
+          name: "Ali İlhan",
+          url: SITE,
+          jobTitle: "n8n Otomasyon Danışmanı",
+          sameAs: ["https://www.linkedin.com/in/aliiilhan/"],
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "n8n danışmanlığı hizmetleri",
+          itemListElement: HIZMET_ICERIK.hizmetler.map(({ id, baslik, ozet }) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: baslik, description: ozet, url: `${HIZMET_URL}#${id}` },
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: HIZMET_ICERIK.sss.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE },
+          { "@type": "ListItem", position: 2, name: "n8n Danışmanlığı", item: HIZMET_URL },
+        ],
+      },
+    ],
   },
   {
     path: "/portfolio",
