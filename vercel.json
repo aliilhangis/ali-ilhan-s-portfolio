@@ -5,6 +5,10 @@
       "dest": "https://rcxb034w.rpcld.net/webhook/aliilhan-iletisim"
     },
     {
+      "src": "/api/sohbet",
+      "dest": "https://rcxb034w.rpcld.net/webhook/chat"
+    },
+    {
       "handle": "filesystem"
     },
     {
