@@ -7,6 +7,8 @@ import { Mail, Phone, MapPin, Github, Linkedin, Youtube, Send, Loader2 } from "l
 import { toast } from "sonner";
 import { z } from "zod";
 
+const CONTACT_WEBHOOK = "https://rcxb034w.rpcld.net/webhook/aliilhan-iletisim";
+
 const Contact = () => {
   const [formData, setFormData] = useState({ ad: "", soyad: "", email: "", sirket: "" });
   const [loading, setLoading] = useState(false);
@@ -32,16 +34,15 @@ const Contact = () => {
         source: "aliilhan.com.tr",
         timestamp: new Date().toISOString(),
       });
-      await fetch("https://rcxb034w.rpcld.net/webhook-test/musterigeldi", {
+      const response = await fetch(CONTACT_WEBHOOK, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: payload,
       });
+      if (!response.ok) throw new Error(`Form gönderilemedi: ${response.status}`);
       toast.success("Talebiniz alındı! En kısa sürede dönüş yapacağım.");
       setFormData({ ad: "", soyad: "", email: "", sirket: "" });
     } catch (err) {
-      toast.error("Bir hata oluştu, lütfen tekrar deneyin.");
+      toast.error("Talebiniz gönderilemedi. Lütfen tekrar deneyin ya da aliilhanege@gmail.com adresine yazın.");
     } finally {
       setLoading(false);
     }
