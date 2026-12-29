@@ -56,6 +56,7 @@ const MegaMenu = () => {
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1">
           <NavLinkItem to="/">Anasayfa</NavLinkItem>
+          <NavLinkItem to="/n8n-danismanligi">n8n Danışmanlığı</NavLinkItem>
 
           <NavTrigger
             label="Otomasyonlar"
@@ -171,6 +172,13 @@ const MobileMenu = ({ onNavigate }: { onNavigate: () => void }) => (
       className="block px-3 py-2 text-base font-medium hover:bg-primary/10 hover:text-primary rounded-md"
     >
       Anasayfa
+    </Link>
+    <Link
+      to="/n8n-danismanligi"
+      onClick={onNavigate}
+      className="block px-3 py-2 text-base font-medium hover:bg-primary/10 hover:text-primary rounded-md"
+    >
+      n8n Danışmanlığı
     </Link>
 
     <Accordion type="multiple" className="space-y-1">

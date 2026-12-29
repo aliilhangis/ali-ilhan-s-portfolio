@@ -7,6 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import MegaMenu from "@/components/MegaMenu";
 import Index from "./pages/Index";
 import Portfolio from "./pages/Portfolio";
+import N8nDanismanligi from "./pages/N8nDanismanligi";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import BlogPostTrendyol from "./pages/BlogPostTrendyol";
@@ -31,6 +32,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/n8n-danismanligi" element={<N8nDanismanligi />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/n8n-vs-make-maliyet-karsilastirma" element={<BlogPost />} />
             <Route path="/blog/trendyol-n8n-otomasyon" element={<BlogPostTrendyol />} />

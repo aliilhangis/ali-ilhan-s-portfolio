@@ -255,6 +255,8 @@ const BlogPostDanisman = () => {
                 Fiyatı belirleyen asıl şey araç değil, sürecin karmaşıklığıdır. Bağlanacak sistem sayısı, hazır entegrasyonu olmayan sistemler,
                 yapay zeka adımlarının sayısı, onay ve istisna kurallarının çokluğu, beklenen çalıştırma hacmi ve sonrasında destek ihtiyacı
                 maliyeti doğrudan etkiler. Bu yüzden sağlıklı bir teklif ancak süreç haritası çıkarıldıktan sonra verilebilir.
+                Hizmetin kapsamını ve KOBİ örneklerini{" "}
+                <Link to="/n8n-danismanligi" className="text-primary hover:underline">n8n danışmanlığı</Link> sayfasında bulabilirsiniz.
               </p>
             </section>
 

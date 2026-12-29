@@ -1,0 +1,114 @@
+{
+  "hizmetler": [
+    {
+      "id": "crm-entegrasyonu",
+      "baslik": "CRM entegrasyonu",
+      "ozet": "Form, e-posta, WhatsApp ve reklam kaynaklı talepleri tek bir CRM'de toplar, satış ekibinin elle kayıt girmesini bitirir.",
+      "metin": "Talepler web formundan, e-postadan ve telefondan ayrı ayrı geldiğinde bir kısmı kaydedilmeden kaybolur. Kurduğum akış her talebi CRM'e yazar, aynı kişi daha önce kayıtlıysa yenisini açmak yerine mevcut kaydı günceller ve ilgili satışçıya haber verir. HubSpot, Zoho CRM, Salesforce ve Pipedrive n8n'de hazır bağlantıyla gelir. Listede olmayan bir CRM kullanıyorsanız, API'si olduğu sürece HTTP Request node'uyla bağlanır.",
+      "isler": [
+        "Yeni talebi CRM'e kaydetme ve mükerrer kayıt kontrolü",
+        "Şirket alan adından sektör ve faaliyet bilgisi ekleme (lead enrichment)",
+        "Talebi bölgeye, ürüne veya büyüklüğe göre doğru kişiye atama",
+        "Belirli süre dokunulmayan fırsatlar için hatırlatma",
+        "CRM ile Google Sheets veya ERP arasında veri eşitleme"
+      ],
+      "ornek": "Endüstriyel parça satan 12 kişilik bir firma düşünün. Web formundan gelen teklif talebi CRM'de fırsat olarak açılır, firmanın web sitesinden ne iş yaptığı özetlenip kayda eklenir ve bölge sorumlusuna mesaj gider. Satışçı müşteriyi aradığında kiminle konuştuğunu bilir."
+    },
+    {
+      "id": "webhook-api",
+      "baslik": "Webhook ve API entegrasyonu",
+      "ozet": "Birbiriyle konuşmayan programları, bir olay gerçekleştiği anda veri aktaracak şekilde bağlar.",
+      "metin": "Webhook, bir sistemde olay olduğunda (form doldurulması, ödeme alınması, sipariş açılması) diğer sisteme anında haber gönderen adrestir. API ise verinin istenip yazıldığı kapıdır. Hazır entegrasyonu olmayan programları bu ikisiyle bağlıyorum. Webhook desteklemeyen eski sistemlerde akış belirli aralıklarla yeni kayıt olup olmadığını kontrol eder.",
+      "isler": [
+        "Form, ödeme, kargo ve muhasebe sistemleri arasında veri aktarımı",
+        "Webhook adresini Header Auth, Basic Auth veya JWT ile koruma, gerekirse IP kısıtlaması",
+        "Aynı olay iki kez gelirse ikinci kaydı engelleme",
+        "Karşı sistem yanıt vermediğinde yeniden deneme ve uyarı",
+        "Test adresi ile canlı adresi ayırma ve canlıya geçiş kontrolü"
+      ],
+      "ornek": "Bir eğitim merkezinde ödeme alındığında webhook tetiklenir: öğrenci listeye eklenir, karşılama e-postası gider ve muhasebeye fatura bilgisi düşer. Daha önce üç ayrı ekranda yapılan iş tek olaya bağlanmış olur."
+    },
+    {
+      "id": "e-ticaret-otomasyonu",
+      "baslik": "E-ticaret otomasyonu",
+      "ozet": "Sipariş, stok, ürün içeriği ve rakip fiyatı gibi her gün tekrar eden mağaza işlerini otomatikleştirir.",
+      "metin": "Shopify ve WooCommerce n8n'de hazır bağlantıyla gelir. Trendyol gibi satıcı API'si sunan pazaryerleri HTTP Request node'uyla bağlanır. İşe çoğunlukla en çok hata üreten yerden başlamak gerekir: birden fazla kanalda satış yapan mağazalarda bu genellikle stoktur.",
+      "isler": [
+        "Farklı kanallardan gelen siparişleri tek listede toplama",
+        "Kritik stok seviyesinde uyarı ve kanallar arası stok eşitleme",
+        "Tedarikçi Excel'ini mağazanın istediği ürün formatına çevirme",
+        "Yapay zekayla ürün açıklaması taslağı hazırlama, onaydan sonra yayınlama",
+        "Rakip mağazaların ürün ve fiyatlarını düzenli tabloya aktarma"
+      ],
+      "ornek": "Hem kendi sitesinde hem pazaryerinde satan bir ev tekstili markası, tedarikçiden haftalık Excel alıyor olsun. Akış dosyayı okur, ürün adlarını ve varyantları düzenler, açıklama taslaklarını yazar ve onay için listeye koyar. Onaylanan ürünler mağazaya yüklenir."
+    },
+    {
+      "id": "ai-agent",
+      "baslik": "AI agent geliştirme",
+      "ozet": "Soruyu anlayan, sizin belgelerinize bakan ve tanımlı işlemleri yapabilen yapay zeka asistanları kurar.",
+      "metin": "Kuralı net olan işler için düz bir iş akışı daha ucuz ve daha öngörülebilirdir. AI agent, gelen mesajın her seferinde farklı yazıldığı ve hangi adımın gerektiğinin baştan bilinmediği işlerde anlam kazanır. Claude, GPT veya Gemini modellerinden işe uygun olanı seçiyor, agent'ın erişebileceği araçları tek tek tanımlıyorum. Para, sözleşme veya müşteriye giden mesaj içeren adımlara insan onayı konur.",
+      "isler": [
+        "Web sitesi ve WhatsApp için belgelerinize dayanan soru yanıtlama",
+        "Gelen e-postayı sınıflandırma ve yanıt taslağı hazırlama",
+        "PDF teklif, fatura ve formlardan bilgi çıkarma",
+        "Randevu alma ve takvime işleme",
+        "Yanıtı bilmediğinde konuşmayı ekibe devretme"
+      ],
+      "ornek": "Bir klinik, mesai dışında gelen WhatsApp mesajlarını agent'a bırakabilir. Agent çalışma saatleri ve hizmetler hakkındaki soruları klinik belgelerinden yanıtlar, uygun saatleri önerir. Tıbbi soru geldiğinde cevap vermez, konuşmayı ekibe aktarır."
+    },
+    {
+      "id": "bakim-destek",
+      "baslik": "Bakım ve teknik destek",
+      "ozet": "Canlıdaki akışları izler, hataları ekibiniz fark etmeden yakalar ve değişen API'lere göre günceller.",
+      "metin": "Otomasyonlar çoğunlukla kendi hatasından değil, bağlandığı sistem değiştiği için durur: süresi dolan bir yetki, adı değişen bir alan, kapatılan bir API sürümü. Bu yüzden her akışa bir hata akışı bağlanır. Bir çalıştırma başarısız olduğunda n8n hangi adımda ne olduğunu e-posta, Slack veya WhatsApp ile bildirir.",
+      "isler": [
+        "Hata bildirimlerinin kurulması ve takibi",
+        "n8n sürüm güncellemeleri ve güncelleme öncesi yedek",
+        "Süresi dolan bağlantıların ve değişen API'lerin düzeltilmesi",
+        "Yapay zeka çağrılarının maliyet kontrolü",
+        "Yeni alan, yeni kural gibi küçük değişiklikler"
+      ],
+      "ornek": "Bir distribütörün sipariş akışı, ERP güncellemesinden sonra bir alanı bulamadığı için hata verir. Bildirim aynı dakika gelir, alan eşlemesi düzeltilir ve bekleyen siparişler yeniden çalıştırılır. Bildirim olmasaydı eksik ancak müşteri aradığında fark edilirdi."
+    },
+    {
+      "id": "kvkk-veri-guvenligi",
+      "baslik": "KVKK'ya dikkat eden kurulum",
+      "ozet": "Kişisel verinin hangi adımdan geçtiğini, nerede durduğunu ve ne kadar saklandığını baştan belirler.",
+      "metin": "n8n kullanmak bir şirketi tek başına KVKK'ya uygun hale getirmez, ama kurulum biçimi işi kolaylaştırır ya da zorlaştırır. Tasarım aşamasında hangi kişisel verinin hangi servise gittiğini gösteren bir veri akışı listesi çıkarıyorum. Yurt dışındaki bir yapay zeka modeline veya bulut servisine veri gidiyorsa bunu açıkça işaretliyorum. Hukuki değerlendirmeyi KVKK danışmanınız veya avukatınız yapar; bu liste onlara gereken teknik bilgiyi verir.",
+      "isler": [
+        "n8n'i sizin seçtiğiniz sunucuda (self-hosted) barındırma",
+        "Yapay zekaya göndermeden önce gereksiz kişisel alanları çıkarma veya maskeleme",
+        "Çalıştırma kayıtlarının saklama süresini ayarlama (self-hosted n8n varsayılanı 14 gündür)",
+        "API anahtarlarını akışın içine yazmak yerine n8n credentials bölümünde saklama",
+        "Kullanıcı yetkilerini ve panele erişimi sınırlama"
+      ],
+      "ornek": "Bir sigorta acentesi poliçe PDF'lerini yapay zekayla özetletmek istiyor olsun. T.C. kimlik numarası, telefon ve adres modele gitmeden önce metinden çıkarılır, özet acentenin kendi sunucusundaki kayda yazılır, başarılı çalıştırmaların içeriği saklanmaz."
+    }
+  ],
+  "sss": [
+    {
+      "q": "n8n danışmanlığı hizmeti neleri kapsar?",
+      "a": "Süreç analizi, iş akışı tasarımı ve kurulumu, CRM entegrasyonu, webhook ve API bağlantıları, e-ticaret otomasyonu, AI agent geliştirme, bakım ve KVKK'ya dikkat eden kurulum hizmetin parçalarıdır. Hepsini birden almak gerekmez; çoğu işletme için doğru başlangıç, en çok zaman alan tek bir süreçtir."
+    },
+    {
+      "q": "Kullandığım CRM veya program n8n'in hazır entegrasyonları arasında yoksa ne olur?",
+      "a": "Programın API'si veya webhook desteği varsa n8n'in HTTP Request ve Webhook node'larıyla bağlanabilir. İkisi de yoksa Excel ya da CSV dışa aktarımı, e-posta veya veritabanı bağlantısı üzerinden bir yol aranır. Hangisinin mümkün olduğu ilk incelemede netleşir."
+    },
+    {
+      "q": "Shopify, WooCommerce ve Trendyol n8n'e bağlanır mı?",
+      "a": "Evet. Shopify ve WooCommerce için n8n'de hazır node bulunur. Trendyol gibi satıcı API'si sunan pazaryerleri HTTP Request node'uyla bağlanır; bunun için satıcı hesabınızın API bilgileri gerekir."
+    },
+    {
+      "q": "AI agent müşteriye yanlış cevap verirse ne olur?",
+      "a": "Risk sıfırlanamaz, ama sınırlandırılabilir. Agent yalnızca verdiğiniz belgelerden yanıt verecek şekilde yönlendirilir, bilmediği soruda konuşmayı ekibe devreder ve fiyat, ödeme veya sözleşme gibi konularda insan onayı bekler. Canlıya çıkmadan önce gerçek müşteri sorularıyla test edilir."
+    },
+    {
+      "q": "n8n kullanmak KVKK uyumu sağlar mı?",
+      "a": "Tek başına sağlamaz. n8n'i kendi sunucunuzda çalıştırmak verinin nerede durduğunu kontrol etmenizi kolaylaştırır; aydınlatma metni, saklama süreleri ve yurt dışına aktarım gibi yükümlülükler ise işletmenizde kalır. Hukuki değerlendirme için KVKK alanında çalışan bir uzmana danışmanız gerekir."
+    },
+    {
+      "q": "n8n danışmanlığı ücreti nasıl belirlenir?",
+      "a": "Bağlanacak sistem sayısı, hazır entegrasyonu olmayan programlar, yapay zeka adımları, istisna kuralları ve sonrasındaki destek ihtiyacı ücreti belirler. Bu yüzden teklif, süreç konuşulduktan sonra verilir. İlk 15 dakikalık görüşme ücretsizdir."
+    }
+  ]
+}

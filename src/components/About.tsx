@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import { Workflow, Zap, Bot, Settings } from "lucide-react";
 
 const About = () => {
@@ -51,6 +52,9 @@ const About = () => {
               Ben de işletmenizin ihtiyaçlarına göre özel n8n workflow'ları tasarlıyor, 
               kurulum ve eğitim desteği veriyorum.
             </p>
+            <Link to="/n8n-danismanligi" className="inline-block text-lg text-primary font-semibold hover:underline">
+              n8n danışmanlığı hizmetinin kapsamı
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 animate-fade-in">
