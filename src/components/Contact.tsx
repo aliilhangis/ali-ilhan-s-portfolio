@@ -7,7 +7,8 @@ import { Mail, Phone, MapPin, Github, Linkedin, Youtube, Send, Loader2 } from "l
 import { toast } from "sonner";
 import { z } from "zod";
 
-const CONTACT_WEBHOOK = "https://rcxb034w.rpcld.net/webhook/aliilhan-iletisim";
+// vercel.json bu adresi n8n webhook'una iletir; n8n alan adı bazı ağlardan açılmıyor.
+const CONTACT_WEBHOOK = "/api/iletisim";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ ad: "", soyad: "", email: "", sirket: "" });
