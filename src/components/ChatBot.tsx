@@ -3,7 +3,8 @@ import { MessageSquare, X, Send, Loader2 } from "lucide-react";
 
 type Msg = { role: "user" | "bot"; content: string };
 
-const WEBHOOK = "https://rcxb034w.rpcld.net/webhook/chat";
+// vercel.json bu adresi n8n webhook'una iletir; n8n alan adı bazı ağlardan açılmıyor.
+const WEBHOOK = "/api/sohbet";
 const STORAGE_KEY = "aliilhan_chat_v1";
 const SESSION_KEY = "aliilhan_chat_session";
 
@@ -68,6 +69,7 @@ const ChatBot = () => {
           timestamp: new Date().toISOString(),
         }),
       });
+      if (!res.ok) throw new Error(`Sohbet yanıtı alınamadı: ${res.status}`);
       const raw = await res.text();
       let reply = "";
       if (raw) {
